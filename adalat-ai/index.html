@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courtroom transcript player · concept for Adalat AI</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161512;--ink2:#363430;--mute:#605D53;--line:#DEDDD9;--soft:#F2F2F1;--amber:#FDB72E;--amberSoft:#FEF1D3;--bg:#fff}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,sans-serif}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.nav b{color:var(--ink);font-size:18px;letter-spacing:-.02em}
+.hero{max-width:1180px;margin:0 auto;padding:48px 28px 24px}
+.pill{display:inline-block;background:var(--amberSoft);color:#7a5200;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-.035em;margin:14px 0 12px;max-width:900px}
+.lede{color:var(--mute);font-size:18px;max-width:700px;margin:0}
+.app{max-width:1180px;margin:28px auto 10px;padding:0 28px}
+.shell{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -50px #16151255}
+.bar{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--soft);flex-wrap:wrap}
+.case{font-weight:600}.case small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;width:190px;background:#fff}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font:500 13px Geist;cursor:pointer;color:var(--ink)}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 290px;min-height:520px}
+.tx{padding:18px 22px;max-height:560px;overflow:auto;scroll-behavior:smooth}
+.seg{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 10px;border-radius:10px;margin-bottom:4px}
+.seg.cur{background:var(--amberSoft)}
+.who{font-size:12px;color:var(--mute)}.who b{display:block;color:var(--ink);font-size:13px}
+.who .t{font-family:ui-monospace,monospace;cursor:pointer}
+.txt{font-size:16px}.hi .txt{font-family:"Noto Sans Devanagari",Geist,sans-serif}
+.w{cursor:pointer;border-radius:3px;padding:0 1px}.w:hover{background:var(--soft)}
+.w.now{background:var(--amber);color:var(--ink)}
+.w.match{outline:2px solid var(--amber)}
+.flag{display:inline-block;font-size:11px;background:var(--ink);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.side{border-left:1px solid var(--line);padding:18px;background:#fff}
+.side h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.side ul{list-style:none;padding:0;margin:0 0 20px}.side li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:13px;cursor:pointer}
+.side li:hover{border-color:var(--ink)}.side li span{font-family:ui-monospace,monospace;color:var(--mute);font-size:12px;margin-right:6px}
+.player{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line);background:var(--ink);color:#fff}
+.play{width:42px;height:42px;border-radius:999px;border:0;background:var(--amber);color:var(--ink);font-size:16px;cursor:pointer;flex:none}
+.wave{flex:1;height:40px;display:flex;align-items:center;gap:2px;cursor:pointer;position:relative}
+.wave i{flex:1;background:#5f5d57;border-radius:2px}.wave i.p{background:var(--amber)}
+.time{font-family:ui-monospace,monospace;font-size:13px;color:#cfcdc6;min-width:96px;text-align:right}
+.speed{background:transparent;color:#fff;border:1px solid #555;border-radius:6px;padding:4px 6px;font:inherit}
+.keys{max-width:1180px;margin:8px auto 0;padding:0 28px;color:var(--mute);font-size:13px}
+.keys kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:ui-monospace,monospace;font-size:12px;color:var(--ink)}
+section{max-width:1180px;margin:0 auto;padding:44px 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px}.card b{display:block;margin-bottom:4px}
+.cta{background:var(--ink);color:#fff;border-radius:18px;padding:36px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.cta h3{margin:0;font-size:26px;letter-spacing:-.02em}.cta p{margin:6px 0 0;color:#cfcdc6}
+.cta a{display:inline-block;background:var(--amber);color:var(--ink);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:10px;margin:4px}
+.cta a.g{background:transparent;color:#fff;border:1px solid #555}
+footer{max-width:1180px;margin:0 auto;padding:10px 28px 40px;color:var(--mute);font-size:13px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}.seg{grid-template-columns:1fr}}
+@media print{.nav,.hero,.bar .tools,.side,.player,.keys,section,footer{display:none}.tx{max-height:none}.seg.cur{background:none}.w.now{background:none}}
+</style></head><body>
+<div class="nav"><b>adalat ai</b><span>Concept by Dhruv Paleja · not affiliated</span></div>
+<div class="hero">
+ <span class="pill">Working demo · click any word</span>
+ <h1>A transcript player a busy judge can drive with one hand.</h1>
+ <p class="lede">Word-level sync, click-to-seek, bilingual view, search across the hearing, and one-key marks for the order sheet. Built in your type and colours, in plain HTML/JS, to show how I'd approach the playback work in your Full Stack role.</p>
+</div>
+
+<div class="app"><div class="shell">
+ <div class="bar">
+  <div class="case">Sample hearing · Civil Suit No. 214/2024 <small>Fictional case for the demo · 2 speakers + bench</small></div>
+  <div class="tools">
+   <input id="q" placeholder="Search hearing  ( / )" aria-label="Search">
+   <button class="btn on" data-l="en">English</button><button class="btn" data-l="hi">हिन्दी</button><button class="btn" id="print">Print order-sheet view</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="tx" id="tx"></div>
+  <div class="side"><h4>Marked for order sheet</h4><ul id="marks"><li style="cursor:default;color:var(--mute)">Press <b>M</b> while playing to mark a line.</li></ul>
+   <h4>Speakers</h4><ul id="spk"></ul></div>
+ </div>
+ <div class="player">
+  <button class="play" id="pp" aria-label="Play">▶</button>
+  <div class="wave" id="wave"></div>
+  <select class="speed" id="sp"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select>
+  <div class="time" id="tm">00:00 / 00:00</div>
+ </div>
+</div></div>
+<div class="keys"><kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> 5 s · <kbd>M</kbd> mark line · <kbd>/</kbd> search · click a word or timestamp to jump. Playback is simulated with a clock (no audio file), so the sync logic is what you're seeing.</div>
+
+<section>
+ <div class="cards">
+  <div class="card"><b>Word-level sync</b>Each word carries start/end times; the highlight follows a requestAnimationFrame clock and auto-scrolls only when the line leaves view.</div>
+  <div class="card"><b>Bilingual by segment</b>English and Hindi stay aligned on the same timestamps, so switching language never loses your place.</div>
+  <div class="card"><b>Marks become the order sheet</b>Marked lines collect on the right with times, ready to paste into the daily order.</div>
+  <div class="card"><b>What I'd build next</b>Real audio via Web Audio with a waveform from the actual file, Go service streaming partial transcripts over WebSocket, Postgres for marks and edits.</div>
+ </div>
+</section>
+<section>
+ <div class="cta"><div><h3>I'd like to build this for real with your team.</h3><p>5 years building web apps; I built Soul Yatri's NestJS API (157 Prisma models). Remote, can join immediately.</p></div>
+ <div><a href="mailto:chindhru@gmail.com?subject=Adalat%20full%20stack">Email Dhruv</a><a class="g" href="https://github.com/dhruvpaleja">GitHub</a><a class="g" href="https://dhruvpaleja.vercel.app">Portfolio</a></div></div>
+</section>
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Adalat AI. The hearing is fictional and written for this demo.</footer>
+
+<script>
+const S=[
+ {sp:"Bench",en:"Counsel for the plaintiff, please proceed with the examination of the witness.",hi:"वादी के अधिवक्ता, कृपया गवाह का परीक्षण शुरू करें।"},
+ {sp:"Adv. R. Mehta (Plaintiff)",en:"Thank you, Your Honour. Mr. Verma, please state when you first visited the property.",hi:"धन्यवाद, माननीय। श्री वर्मा, कृपया बताएं कि आप पहली बार संपत्ति पर कब गए थे।"},
+ {sp:"Witness: S. Verma",en:"I first went there in March 2019, with the broker, to see the ground floor.",hi:"मैं पहली बार मार्च 2019 में दलाल के साथ भूतल देखने गया था।"},
+ {sp:"Adv. R. Mehta (Plaintiff)",en:"Was anyone living in the house at that time?",hi:"क्या उस समय घर में कोई रह रहा था?"},
+ {sp:"Witness: S. Verma",en:"Yes. The defendant's tenant was there, and he showed me the rent receipts himself.",hi:"हाँ। प्रतिवादी का किरायेदार वहाँ था, और उसने खुद मुझे किराए की रसीदें दिखाईं।"},
+ {sp:"Adv. K. Rao (Defendant)",en:"Objection, Your Honour. The receipts are not on record and the witness cannot speak to them.",hi:"आपत्ति, माननीय। रसीदें रिकॉर्ड पर नहीं हैं और गवाह उनके बारे में नहीं बोल सकता।"},
+ {sp:"Bench",en:"Noted. The witness may describe what he saw. The receipts will be taken up when produced.",hi:"दर्ज किया गया। गवाह वही बताए जो उसने देखा। रसीदें प्रस्तुत होने पर देखी जाएँगी।"},
+ {sp:"Witness: S. Verma",en:"I saw three receipts, signed in blue ink, for January to March.",hi:"मैंने जनवरी से मार्च की तीन रसीदें देखीं, नीली स्याही से हस्ताक्षरित।"},
+ {sp:"Adv. R. Mehta (Plaintiff)",en:"Did you pay any advance after that visit?",hi:"क्या उस मुलाकात के बाद आपने कोई अग्रिम भुगतान किया?"},
+ {sp:"Witness: S. Verma",en:"Yes, two lakh rupees by cheque on the fourth of April 2019.",hi:"हाँ, 4 अप्रैल 2019 को चेक से दो लाख रुपये।"},
+ {sp:"Bench",en:"Mark the cheque as Exhibit P-4 when it is produced. Next date for cross-examination.",hi:"प्रस्तुत होने पर चेक को प्रदर्श P-4 चिह्नित करें। जिरह के लिए अगली तारीख।"}
+];
+let t0=0;S.forEach(s=>{const words=s.en.split(' ');const dur=words.length*0.42+0.8;s.s=t0;s.e=t0+dur;
+ s.w=words.map((w,i)=>({w,s:t0+0.3+i*0.42,e:t0+0.3+(i+1)*0.42}));t0+=dur+0.5});
+const TOTAL=t0;let lang='en',t=0,playing=false,last=performance.now(),rate=1,marks=[];
+const tx=document.getElementById('tx'),wave=document.getElementById('wave'),tm=document.getElementById('tm'),pp=document.getElementById('pp');
+const fmt=x=>{x=Math.max(0,x);return String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.floor(x%60)).padStart(2,'0')};
+function render(){tx.className='tx '+lang;tx.innerHTML='';S.forEach((s,i)=>{const d=document.createElement('div');d.className='seg';d.id='s'+i;
+ const body=lang==='en'?s.w.map((w,j)=>`<span class="w" data-t="${w.s}" id="w${i}_${j}">${w.w}</span>`).join(' '):`<span class="w" data-t="${s.s}">${s.hi}</span>`;
+ d.innerHTML=`<div class="who"><b>${s.sp}</b><span class="t" data-t="${s.s}">${fmt(s.s)}</span>${marks.includes(i)?'<span class="flag">marked</span>':''}</div><div class="txt">${body}</div>`;tx.appendChild(d)});search();}
+for(let i=0;i<90;i++){const b=document.createElement('i');b.style.height=(18+Math.abs(Math.sin(i*1.7)*60+Math.cos(i*.6)*20))%100+'%';wave.appendChild(b)}
+const spk=[...new Set(S.map(s=>s.sp))];document.getElementById('spk').innerHTML=spk.map(p=>`<li data-sp="${p}">${p} <span>${S.filter(s=>s.sp===p).length} turns</span></li>`).join('');
+document.getElementById('spk').onclick=e=>{const li=e.target.closest('li');if(!li)return;const i=S.findIndex((s,k)=>s.sp===li.dataset.sp&&s.s>t+0.1);seek((i<0?S.find(s=>s.sp===li.dataset.sp):S[i]).s)};
+function seek(x){t=Math.min(Math.max(0,x),TOTAL);tick(true)}
+let curSeg=-1;
+function tick(force){const now=performance.now();if(playing){t+=(now-last)/1000*rate;if(t>=TOTAL){t=TOTAL;playing=false;pp.textContent='▶'}}last=now;
+ document.querySelectorAll('.w.now').forEach(e=>e.classList.remove('now'));
+ const si=S.findIndex(s=>t>=s.s&&t<s.e+0.5);
+ if(si>=0){if(lang==='en'){const wi=S[si].w.findIndex(w=>t>=w.s&&t<w.e);if(wi>=0)document.getElementById(`w${si}_${wi}`)?.classList.add('now')}
+  if(si!==curSeg||force){document.querySelectorAll('.seg.cur').forEach(e=>e.classList.remove('cur'));const el=document.getElementById('s'+si);el.classList.add('cur');
+   const r=el.getBoundingClientRect(),R=tx.getBoundingClientRect();if(r.top<R.top||r.bottom>R.bottom)tx.scrollTop+=r.top-R.top-60;curSeg=si}}
+ const p=t/TOTAL;[...wave.children].forEach((b,i)=>b.classList.toggle('p',i/90<p));tm.textContent=fmt(t)+' / '+fmt(TOTAL);
+ if(playing)requestAnimationFrame(()=>tick())}
+function toggle(){playing=!playing;pp.textContent=playing?'❚❚':'▶';last=performance.now();if(t>=TOTAL)t=0;tick()}
+pp.onclick=toggle;
+tx.onclick=e=>{const el=e.target.closest('[data-t]');if(el)seek(+el.dataset.t)};
+wave.onclick=e=>{const r=wave.getBoundingClientRect();seek((e.clientX-r.left)/r.width*TOTAL)};
+document.getElementById('sp').onchange=e=>rate=+e.target.value;
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b));render();tick(true)});
+function mark(){const si=S.findIndex(s=>t>=s.s&&t<s.e+0.5);if(si<0||marks.includes(si))return;marks.push(si);marks.sort((a,b)=>a-b);
+ document.getElementById('marks').innerHTML=marks.map(i=>`<li data-i="${i}"><span>${fmt(S[i].s)}</span>${S[i].sp.split(' (')[0]}: ${S[i][lang].slice(0,60)}…</li>`).join('');render();tick(true)}
+document.getElementById('marks').onclick=e=>{const li=e.target.closest('li[data-i]');if(li)seek(S[+li.dataset.i].s)};
+const q=document.getElementById('q');
+function search(){const v=q.value.trim().toLowerCase();document.querySelectorAll('.w').forEach(w=>w.classList.toggle('match',!!v&&w.textContent.toLowerCase().includes(v)))}
+q.oninput=()=>{search();const m=document.querySelector('.w.match');if(m)m.scrollIntoView({block:'center',behavior:'smooth'})};
+document.getElementById('print').onclick=()=>window.print();
+document.addEventListener('keydown',e=>{if(e.target===q){if(e.key==='Escape')q.blur();return}
+ if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='ArrowRight')seek(t+5);else if(e.key==='ArrowLeft')seek(t-5);
+ else if(e.key==='m'||e.key==='M')mark();else if(e.key==='/'){e.preventDefault();q.focus()}});
+render();tick(true);
+</script>
+</body></html>
