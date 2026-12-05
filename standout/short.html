@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1c3326;--e:#34d399;--e2:#059669;--o:#F26625;--bg:#f0faf4;--l:#a78bfa}
+*{box-sizing:border-box;margin:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:var(--g);font-family:Inter,sans-serif}
+.s{position:absolute;inset:0;opacity:0}
+.serif{font-family:"EB Garamond",serif}
+/* scene windows: fade in/out */
+@keyframes win{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes winOut{0%,96%{opacity:1}100%{opacity:0}}
+@keyframes hlp{0%{color:#fff}100%{color:var(--e)}}
+@keyframes slideL{from{transform:translateX(120px);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{width:0}to{width:100%}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes count{from{--n:0}to{--n:12000}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.w{display:inline-block;opacity:0;animation:up .35s ease-out forwards}
+
+/* S1 hook */
+#s1{opacity:1;animation:winOut 3.2s linear 0s forwards;display:flex;flex-direction:column;justify-content:center;padding:0 60px;background:var(--g);color:#fff}
+#s1 h1{font-size:84px;line-height:1.02;font-weight:800;letter-spacing:-.03em}
+#s1 h1 .hl2{color:#fff}
+#s1 .tag{position:absolute;top:80px;left:60px;font:600 24px Inter;color:#9fbfae;letter-spacing:.08em}
+
+/* S2 agent did */
+#s2{animation:win 2.6s linear 3.1s forwards;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--g);text-align:center}
+#s2 .big{font-size:104px;font-weight:600;line-height:1}
+#s2 .logo{margin-top:40px;display:flex;align-items:center;gap:16px;font:700 44px Inter;opacity:0;animation:pop .5s ease-out 3.9s forwards}
+#s2 .dot{width:44px;height:44px;border-radius:12px;background:var(--g);display:grid;place-items:center;color:var(--e);font-size:28px}
+
+/* S3 phone chat */
+#s3{animation:win 9.2s linear 5.6s forwards;background:var(--bg)}
+.phone{position:absolute;left:70px;right:70px;top:150px;bottom:250px;background:#fff;border-radius:48px;box-shadow:0 40px 80px -30px #1c332655;border:10px solid var(--g);overflow:hidden;padding:30px 26px}
+.hdr{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #e3efe8}
+.av{width:56px;height:56px;border-radius:16px;background:var(--g);color:var(--e);display:grid;place-items:center;font:800 28px Inter}
+.hdr b{font-size:26px;color:var(--g);display:block}.hdr small{font-size:18px;color:var(--e2)}
+.day{text-align:center;color:#7c9a8a;font:600 17px Inter;letter-spacing:.1em;margin:22px 0 14px;opacity:0;animation:up .3s forwards}
+.b{max-width:86%;padding:16px 20px;border-radius:24px;font-size:24px;line-height:1.3;margin:10px 0;opacity:0;animation:up .35s ease-out forwards}
+.b.a{background:#eef7f1;color:var(--g);border-bottom-left-radius:8px}
+.b.u{background:var(--g);color:#fff;margin-left:auto;border-bottom-right-radius:8px}
+.typing{display:flex;gap:6px;padding:18px 20px;background:#eef7f1;border-radius:24px;width:max-content;opacity:0}
+.typing i{width:10px;height:10px;border-radius:50%;background:#7c9a8a;animation:blink .9s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.role{display:flex;justify-content:space-between;align-items:center;border:1px solid #dcebe2;border-radius:18px;padding:14px 18px;margin:8px 0;font-size:21px;color:var(--g);opacity:0;animation:slideL .4s ease-out forwards;background:#fff}
+.role span{font-size:16px;color:#fff;background:var(--o);border-radius:999px;padding:4px 10px;font-weight:600}
+.role:nth-of-type(2) span{background:var(--e2)}.role:nth-of-type(3) span{background:var(--l)}
+.cnt{font-weight:800;color:var(--e2)}
+.cnt{counter-reset:n var(--n)}.cnt::after{content:counter(n)}
+
+/* chat scroll: second half of chat moves up */
+@keyframes scrollUp{to{transform:translateY(-420px)}}
+.feed{animation:scrollUp .6s ease-in-out 10.2s forwards}
+
+/* S4 calendar */
+#s4{animation:win 3.6s linear 14.7s forwards;background:var(--g);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 60px}
+.cal{background:#fff;color:var(--g);border-radius:32px;padding:34px;opacity:0;animation:pop .5s ease-out 15s forwards}
+.cal .d{font:700 22px Inter;color:#7c9a8a;letter-spacing:.1em}
+.cal h3{font-size:44px;line-height:1.1;margin:10px 0 6px}
+.cal .ok{display:inline-block;margin-top:16px;background:#d9f7e9;color:var(--e2);font:700 22px Inter;padding:8px 16px;border-radius:999px}
+.bar{height:8px;background:var(--e);border-radius:9px;margin-top:22px;animation:grow 1.2s ease-out 15.3s both}
+#s4 .line{font-size:58px;line-height:1.08;font-weight:600;margin-top:50px}
+
+/* S5 end card */
+#s5{animation:win 4.2s linear 18.2s forwards;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--g);padding:0 60px}
+#s5 .logo{display:flex;align-items:center;gap:18px;font:800 64px Inter;opacity:0;animation:pop .5s ease-out 18.4s forwards}
+#s5 .dot{width:72px;height:72px;border-radius:20px;background:var(--g);display:grid;place-items:center;color:var(--e);font-size:44px}
+#s5 p{font-size:46px;margin-top:26px;line-height:1.15}
+#s5 .cta{margin-top:44px;background:var(--g);color:#fff;font:700 30px Inter;padding:20px 34px;border-radius:999px;opacity:0;animation:up .4s ease-out 19.4s forwards}
+#s5 small{margin-top:20px;font-size:22px;color:#5d7a6a;opacity:0;animation:up .4s ease-out 19.8s forwards}
+
+/* captions, bottom third, always-on style */
+.cap{position:absolute;left:40px;right:40px;bottom:110px;text-align:center;opacity:0}
+.cap span{background:#fff;color:var(--g);font:800 36px Inter;padding:6px 14px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.6;box-shadow:0 6px 0 var(--e)}
+@keyframes capw{0%{opacity:0;transform:translateY(10px)}6%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0}}
+.wm{position:absolute;right:24px;top:24px;font:600 15px Inter;color:#fff;background:#1c3326aa;padding:5px 10px;border-radius:999px;z-index:9}
+</style></head><body>
+<div class="wm" id="wm">concept · Dhruv Paleja</div>
+
+<div class="s" id="s1"><div class="tag">POV: IT'S MONDAY</div>
+ <h1>I didn't apply to a single <span class="hl2" style="animation:hlp .4s ease-out .5s both">job this&nbsp;week.</span></h1></div>
+
+<div class="s" id="s2"><div class="big serif"><span class="w" style="animation-delay:3.25s">My</span> <span class="w" style="animation-delay:3.4s">agent</span><br><span class="w" style="animation-delay:3.55s;color:var(--e2)">did.</span></div>
+ <div class="logo"><div class="dot">✦</div>Standout</div></div>
+
+<div class="s" id="s3"><div class="phone"><div class="hdr"><div class="av">S</div><div><b>Standout</b><small>● your AI talent agent</small></div></div>
+ <div class="feed">
+  <div class="day" style="animation-delay:5.9s">TUE · 6:14 AM</div>
+  <div class="b a" style="animation-delay:6.3s">Looked at <b style="color:var(--e2)">12,000</b> startups overnight while you slept.</div>
+  <div class="b a" style="animation-delay:7.6s">Found 3 founding-engineer roles for you.</div>
+  <div class="role" style="animation-delay:8.1s">Loop · Founding Eng<span>Series A</span></div>
+  <div class="role" style="animation-delay:8.4s">Vector · YC W26<span>Pre-seed</span></div>
+  <div class="role" style="animation-delay:8.7s">Parable · ex-Anthropic<span>Seed</span></div>
+  <div class="day" style="animation-delay:10.4s">WED · 9:02 AM</div>
+  <div class="b a" style="animation-delay:10.8s">Loop's founder Léa said yes. Wants Thursday at 10. Book it?</div>
+  <div class="b u" style="animation-delay:12.2s">yes, book it</div>
+  <div class="b a" style="animation-delay:13.2s">Done. Calendar invite incoming ✓</div>
+ </div></div>
+ <div class="cap" style="animation:capw 4.4s linear 6s forwards"><span>12,000 startups. Overnight.</span></div>
+ <div class="cap" style="animation:capw 4.2s linear 10.5s forwards"><span>Then a founder said yes.</span></div>
+</div>
+
+<div class="s" id="s4"><div class="cal"><div class="d">THU 18 · 10:00 – 10:30 AM</div><h3>Founding Engineer chat</h3><div style="font-size:24px;color:#5d7a6a">You · Léa Chen · Loop</div><div class="ok">✓ Confirmed</div><div class="bar"></div></div>
+ <div class="line serif"><span class="w" style="animation-delay:15.9s">Zero</span> <span class="w" style="animation-delay:16.05s">applications.</span><br><span class="w" style="animation-delay:16.4s;color:var(--e)">One</span> <span class="w" style="animation-delay:16.55s;color:var(--e)">founder</span> <span class="w" style="animation-delay:16.7s;color:var(--e)">meeting.</span></div></div>
+
+<div class="s" id="s5"><div class="logo"><div class="dot">✦</div>Standout</div>
+ <p class="serif"><span class="w" style="animation-delay:18.8s">Your</span> <span class="w" style="animation-delay:18.95s">AI</span> <span class="w" style="animation-delay:19.1s">talent</span> <span class="w" style="animation-delay:19.25s">agent.</span></p>
+ <div class="cta">standout.work</div><small>Free · stays anonymous · 10 minutes to start</small></div>
+
+<script>
+// frame-accurate control for recording: window.seek(seconds)
+window.DUR=22.4;
+window.seek=t=>{document.getAnimations().forEach(a=>{a.pause();const d=a.effect.getTiming().delay||0; a.currentTime=t*1000})};
+if(location.hash==='#rec'){document.getAnimations().forEach(a=>a.pause())}
+else{ // loop for live preview
+ setInterval(()=>{const t=(performance.now()/1000)%window.DUR; document.getAnimations().forEach(a=>{a.currentTime=t*1000})},1000/30);
+}
+</script>
+</body></html>

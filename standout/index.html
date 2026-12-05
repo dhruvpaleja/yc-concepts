@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Short for Standout · by Dhruv Paleja</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=EB+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1c3326;--e:#34d399;--e2:#059669;--o:#F26625;--bg:#f0faf4;--mute:#5d7a6a;--line:#d7e9de}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--g);font:16px/1.55 Inter,sans-serif}
+.serif{font-family:"EB Garamond",serif}
+.nav{max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--g)}.logo i{width:30px;height:30px;border-radius:9px;background:var(--g);color:var(--e);display:grid;place-items:center;font-style:normal;font-size:16px}
+.hero{max-width:1120px;margin:0 auto;padding:16px 24px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+h1{font-family:"EB Garamond",serif;font-weight:500;font-size:clamp(38px,5vw,64px);line-height:1.02;margin:0 0 16px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--e2)}
+.lede{font-size:18px;color:var(--mute);margin:0 0 22px;max-width:500px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+.ba div{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;font-size:14px}
+.ba b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;color:#93ab9d}
+.ba .n{background:var(--g);color:#fff;border-color:var(--g)}.ba .n b{color:var(--e)}
+.btns{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px}
+.btn.o{background:#fff;color:var(--g);border:1px solid var(--line)}
+.phone{width:min(340px,80vw);aspect-ratio:9/16;margin:0 auto;border-radius:40px;border:10px solid var(--g);overflow:hidden;background:var(--g);box-shadow:0 40px 80px -30px #1c332677;position:relative}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;bottom:14px;right:14px;background:#fffd;border:0;border-radius:999px;padding:6px 10px;font:600 12px Inter;cursor:pointer}
+section{max-width:1120px;margin:0 auto;padding:36px 24px}
+h2{font-family:"EB Garamond",serif;font-weight:500;font-size:38px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:h}
+.hooks div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font-weight:600;font-size:17px;line-height:1.3;counter-increment:h}
+.hooks div:before{content:"0" counter(h);display:block;font:600 12px Inter;color:var(--o);margin-bottom:8px;letter-spacing:.1em}
+.hooks small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:8px}
+.cta{background:var(--g);color:#fff;border-radius:28px;max-width:1072px;margin:20px auto 0;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h3{font-family:"EB Garamond",serif;font-weight:500;font-size:34px;margin:0}.cta p{margin:6px 0 0;color:#b9d3c4}
+.cta .btn{background:var(--e);color:var(--g)}.cta .btn.o{background:transparent;color:#fff;border-color:#3d5a49}
+footer{max-width:1120px;margin:0 auto;padding:22px 24px 40px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.ba{grid-template-columns:1fr}}
+</style></head><body>
+<div class="nav"><div class="logo"><i>✦</i>Standout</div><span>creator concept · Dhruv Paleja</span></div>
+<div class="hero">
+ <div>
+  <h1>Your post says “your content is your application.” <em>Here's mine.</em></h1>
+  <p class="lede">A 22-second Short for the Content Creator role, built from the story on your homepage, in your green, your type, your words. Made before applying.</p>
+  <div class="ba"><div><b>Most applications</b>A list of social links and follower counts.</div><div class="n"><b>This one</b>A finished Standout Short you can post today, plus 5 more hooks to test.</div></div>
+  <div class="btns"><a class="btn" href="standout_short.mp4" download>Download the MP4 (1080×1920)</a><a class="btn o" href="https://www.instagram.com/dhruvpaleja19/">My Instagram</a></div>
+ </div>
+ <div><div class="phone"><video id="v" src="standout_short.mp4" autoplay muted loop playsinline></video></div></div>
+</div>
+
+<section>
+ <h2>The next five I'd make</h2>
+ <p class="sub">One idea per video, hook in the first second, captions burned in. Each one tests a different reason people try Standout.</p>
+ <div class="hooks">
+  <div>“POV: a founder emails you first.”<small>Talking head, then the intro email on screen.</small></div>
+  <div>“I stopped sending 200 applications. This replaced them.”<small>Before/after: application spreadsheet vs one intro.</small></div>
+  <div>“This AI read 12,000 startups so I didn't have to.”<small>Kinetic text, like the one above.</small></div>
+  <div>“Founding engineers: stop applying. Get introduced.”<small>Aimed at your core talent, posted on X and LinkedIn.</small></div>
+  <div>“What an AI talent agent does in 72 hours.”<small>Tue–Thu diary format, real screen recording.</small></div>
+ </div>
+</section>
+
+<div class="cta"><div><h3>I'd make these paid per video, starting this week.</h3><p>2 years editing short-form in Premiere, DaVinci and CapCut. Remote, can start now.</p></div>
+ <div><a class="btn" href="mailto:chindhru@gmail.com?subject=Standout%20videos">Email Dhruv</a> <a class="btn o" href="https://dhruvpaleja.vercel.app">Portfolio</a></div></div>
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Standout. The chat, roles and names in the video are the example shown on standout.work (5 Dec 2026); no real users or companies are implied.</footer>
+</body></html>
