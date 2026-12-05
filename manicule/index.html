@@ -111,7 +111,7 @@ $('med').textContent=D.med||med;
 const mx=Math.max(...D.hist.map(h=>h[1]));
 $('hist').innerHTML=D.hist.map((h,i)=>`<div class="hr"><span class="mono">${h[0]}</span><i class="${i==0?'r':''}" style="width:${h[1]/mx*100}%"></i><span class="n">${h[1]}</span></div>`).join('');
 function show(i){const x=D.thin[i];document.querySelectorAll('#tb tr').forEach((r,j)=>r.classList.toggle('sel',j==i));
- $('hum').textContent=`${x.site}\n\n${x.title||x.name}\n\nA full landing page: hero, product shots,\ncustomer logos, pricing, a demo button.`;
+ $('hum').textContent=`${x.site}\n\n${x.title||x.name}\n\nAfter JavaScript runs: the full page,\nwith every word of the pitch.`;
  $('bot').innerHTML=`<b>GET ${x.site}</b>\nUser-Agent: GPTBot/1.1\n\n<span class="r">${x.words} readable word${x.words==1?'':'s'}</span>\n\ntitle: ${x.title||'(none)'}\nbody:  ${x.stack.startsWith('client')?'&lt;div id="root"&gt;&lt;/div&gt; + script bundle':'page shell; the copy arrives via script'}\n\nAgent's summary: "not enough information\nabout ${x.name} to recommend it."`;}
 $('tb').innerHTML=D.thin.map((x,i)=>`<tr data-i="${i}"><td><b>${x.name}</b><br><span class="mono" style="color:#999;font-size:12px">${x.site.replace(/^https?:\/\//,'')}</span></td><td>${x.title||'<span style="color:#aaa">(no title)</span>'}</td><td><span class="pill ${x.stack.startsWith('client')?'s':''}">${x.stack}</span></td><td class="n">${x.words}</td></tr>`).join('');
 $('tb').onclick=e=>{const r=e.target.closest('tr');if(r)show(+r.dataset.i)};
