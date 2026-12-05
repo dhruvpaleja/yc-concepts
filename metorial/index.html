@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metorial community fixes · triage by Dhruv Paleja</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0f0f;--mute:#5c5c5c;--line:#e6e6e6;--soft:#f6f6f6;--green:#86cf9b;--blue:#7fb0ef;--lav:#b9a3e8;--coral:#f09a80}
+*{box-sizing:border-box}html,body{margin:0}body{background:#fff;color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.nav{display:flex;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}.nav b{font-family:Poppins;color:var(--ink);font-size:17px}
+.hero{max-width:1200px;margin:0 auto;padding:52px 28px 20px}
+h1{font-family:Poppins;font-weight:600;font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;max-width:920px}
+.lede{font-size:18px;color:var(--mute);max-width:720px;margin:0}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 8px}
+.k{border:1px solid var(--line);border-radius:16px;padding:18px}.k b{display:block;font-family:Poppins;font-size:40px;line-height:1}.k span{color:var(--mute);font-size:14px}
+.k.g{background:#eef9f1;border-color:#cfeed8}.k.b{background:#eef4fd;border-color:#d3e3fa}.k.l{background:#f4f0fc;border-color:#e2d8f6}.k.c{background:#fdf1ed;border-color:#f8d8cd}
+.board{max-width:1200px;margin:0 auto;padding:20px 28px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.col h3{font:600 13px Inter;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff;box-shadow:0 10px 30px -24px #0005}
+.card .t{font-weight:600;font-size:14.5px;margin:2px 0 6px}
+.card .m{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mute)}
+.card p{margin:8px 0 0;font-size:13.5px;color:#333}
+.card a{color:var(--ink);font-size:13px;font-weight:500}
+.chip{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 8px;margin-right:4px;font-weight:600}
+.cg{background:#e3f5e8;color:#22713a}.cb{background:#e4eefc;color:#1f4f9a}.cl{background:#eee8fa;color:#55389a}.cc{background:#fce7e0;color:#9a3d21}
+section{max-width:1200px;margin:0 auto;padding:34px 28px}
+h2{font-family:Poppins;font-weight:600;font-size:28px;margin:0 0 10px}
+pre{background:var(--ink);color:#e6e6e6;border-radius:12px;padding:16px;overflow:auto;font:12.5px/1.6 "JetBrains Mono",monospace}
+.cta{background:var(--ink);color:#fff;border-radius:20px;padding:34px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.cta h3{margin:0;font-family:Poppins;font-size:24px}.cta p{margin:6px 0 0;color:#bbb}
+.cta a{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:10px;margin:4px}.cta a.o{background:transparent;color:#fff;border:1px solid #444}
+footer{max-width:1200px;margin:0 auto;padding:6px 28px 40px;color:var(--mute);font-size:13px}
+@media(max-width:900px){.big{grid-template-columns:repeat(2,1fr)}.board{grid-template-columns:1fr}}
+</style></head><body>
+<div class="nav"><b>Metorial</b><span>Community fix triage · by Dhruv Paleja · 5 Dec 2026</span></div>
+<div class="hero">
+ <h1>Nine community fixes are sitting outside your repo. Five still merge cleanly. I rebased two more.</h1>
+ <p class="lede">Outside contributors can't open pull requests on metorial/metorial, so they post "fix ready on a fork" issues. Some are two months old. I checked every one against today's <code>main</code> (8b7ad8d) with <code>git merge-tree</code> and rebased the ones that had drifted.</p>
+ <div class="big">
+  <div class="k g"><b>5</b><span>merge cleanly into main today</span></div>
+  <div class="k b"><b>2</b><span>conflicted, rebased by me, branches ready</span></div>
+  <div class="k l"><b>1</b><span>looks superseded by your new error helpers</span></div>
+  <div class="k c"><b>64</b><span>days the oldest has waited</span></div>
+ </div>
+</div>
+
+<div class="board">
+ <div class="col"><h3><span class="dot" style="background:var(--green)"></span>Merges cleanly today</h3>
+  <div class="card"><span class="chip cg">clean</span><span class="m">metorial-node #198 · 3 days</span><div class="t">Anthropic callTools returns failed calls without is_error: true</div><p>Claude can't tell a failed tool call from a result. 9-line fix + tests.</p><a href="https://github.com/metorial/metorial/issues/198">issue</a> · <a href="https://github.com/metorial/metorial-node/compare/main...mofopeadegoke:metorial-node:fix/anthropic-tool-errors">diff</a></div>
+  <div class="card"><span class="chip cg">clean</span><span class="m">metorial-node #199 · 3 days</span><div class="t">setupSessions.waitForCompletion fails to type-check</div><p>3-line type fix + test.</p><a href="https://github.com/metorial/metorial/issues/199">issue</a> · <a href="https://github.com/metorial/metorial-node/compare/main...mofopeadegoke:metorial-node:fix/setup-session-wait-types">diff</a></div>
+  <div class="card"><span class="chip cg">clean</span><span class="m">metorial-node #173 · 47 days · 24 behind</span><div class="t">Strict mode schemas for OpenAI Responses / Mistral</div><p>Bigger (231-line schema module + 195 lines of tests). Worth a careful review, but no conflicts.</p><a href="https://github.com/metorial/metorial/issues/173">issue</a> · <a href="https://github.com/metorial/metorial-node/compare/main...mouadhassal:metorial-node:fix/strict-schemas">diff</a></div>
+  <div class="card"><span class="chip cg">clean</span><span class="m">#193 · 12 days</span><div class="t">remove-bg: remove.bg's self-serve API ended 1 Dec</div><p>Adds a baseUrl config so users can point at a compatible API. Default unchanged. The integration is broken for API-key users until something like this lands.</p><a href="https://github.com/metorial/metorial/issues/193">issue</a> · <a href="https://github.com/metorial/metorial/compare/main...vlad-grigoryan:metorial:removebg-configurable-base-url">diff</a></div>
+  <div class="card"><span class="chip cg">clean</span><span class="m">#162 · 62 days</span><div class="t">New integration: GetYouTubeTranscript</div><p>Self-contained slate in integrations/. Clean, 47 commits behind.</p><a href="https://github.com/metorial/metorial/issues/162">issue</a></div>
+ </div>
+ <div class="col"><h3><span class="dot" style="background:var(--blue)"></span>Rebased by me onto today's main</h3>
+  <div class="card"><span class="chip cb">rebased</span><span class="m">#174 · 47 days</span><div class="t">Tool input schemas mark every .default() field as required</div><p>Main already added the <code>io</code> option to <code>toJsonSchema</code> but <code>mapAction</code> still describes inputs in output mode. Rebased fix is one argument in spec.ts plus the original test.</p><a href="https://github.com/dhruvpaleja/metorial/compare/main...rebase/174-tool-input-schema">rebased branch</a> · <a href="https://github.com/metorial/metorial/issues/174">issue</a></div>
+  <div class="card"><span class="chip cb">rebased</span><span class="m">#168 · 54 days</span><div class="t">Plain errors thrown by handlers reach callers as "Internal server error"</div><p>Kept the contributor's provider.ts change, moved their test onto main's new <code>throwFromIdentify</code> helper. TypeError still maps to the generic message.</p><a href="https://github.com/dhruvpaleja/metorial/compare/main...rebase/168-plain-error-messages">rebased branch</a> · <a href="https://github.com/metorial/metorial/issues/168">issue</a></div>
+<pre>git fetch https://github.com/dhruvpaleja/metorial \
+  rebase/174-tool-input-schema rebase/168-plain-error-messages</pre>
+ </div>
+ <div class="col"><h3><span class="dot" style="background:var(--lav)"></span>Probably superseded</h3>
+  <div class="card"><span class="chip cl">check</span><span class="m">#167 · 54 days</span><div class="t">Upstream 429/503/401/404 become a terminal request.bad</div><p>Main now has <code>createApiServiceError</code>, <code>upstreamStatus</code> and status mapping in axios.ts (429 → upstream.rate_limited). Worth closing with a thank-you after a quick check.</p><a href="https://github.com/metorial/metorial/issues/167">issue</a></div>
+  <h3 style="margin-top:22px"><span class="dot" style="background:var(--coral)"></span>Not checked</h3>
+  <div class="card"><span class="chip cc">todo</span><span class="m">#161 · 64 days</span><div class="t">New integration: Anymail Finder</div><p>Touches bun.lock, so it needs a fresh lockfile after rebase.</p></div>
+ </div>
+</div>
+
+<section>
+ <div class="cta"><div><h3>I'd like to keep this queue at zero for you.</h3><p>5 years building TypeScript backends; I built an MCP server for my own product, Soul Yatri. Remote, can start now, as an engineer or on contract.</p></div>
+ <div><a href="mailto:chindhru@gmail.com?subject=Metorial">Email Dhruv</a><a class="o" href="https://github.com/dhruvpaleja">GitHub</a><a class="o" href="https://dhruvpaleja.vercel.app">Portfolio</a></div></div>
+</section>
+<footer>Unsolicited triage by Dhruv Paleja, not affiliated with Metorial. Fixes belong to their original authors (credited in each issue); my branches only rebase them. Checked with git merge-tree against main 8b7ad8d on 5 Dec 2026; test suites not run locally.</footer>
+</body></html>
