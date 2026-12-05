@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citation map, live on the first screen · AnswerThis concept by Dhruv Paleja</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111928;--mute:#637381;--line:#e6e8ec;--soft:#f6f5f1;--bg:#fbfaf7;--m:#a53e5a;--m2:#f6e9ed;--o:#e0742e;--n:#2f4a73}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif}
+a{color:inherit}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:16px 24px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.02em}.brand i{font-style:normal;color:var(--m)}
+.nav .r{display:flex;gap:22px;align-items:center;color:var(--mute);font-size:14px}
+.btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:10px 16px;font:600 14px Geist;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{max-width:1240px;margin:0 auto;padding:18px 24px 8px;display:grid;grid-template-columns:1fr;gap:10px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mute);width:max-content}
+.pill b{color:var(--m)}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.035em;margin:8px 0 6px;font-weight:600}
+.lede{color:var(--mute);font-size:18px;max-width:760px;margin:0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 4px}
+.ba div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:14px}
+.ba .t{font:600 11px Geist Mono;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.ba .now .t{color:#9aa3ae}.ba .new{border-color:#e7c9d2;background:var(--m2)}.ba .new .t{color:var(--m)}
+.app{max-width:1240px;margin:14px auto 0;padding:0 24px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -40px #11192855;overflow:hidden}
+.bar{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar input{flex:1;min-width:240px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:15px Geist;outline:none}
+.bar input:focus{border-color:var(--m);box-shadow:0 0 0 3px var(--m2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);align-items:center}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:13px Geist;cursor:pointer;color:var(--ink)}
+.chips button:hover{border-color:var(--m);color:var(--m)}
+.main{display:grid;grid-template-columns:1fr 330px;min-height:540px}
+.stage{position:relative;border-right:1px solid var(--line)}
+svg{display:block;width:100%;height:540px}
+.axis text{font:11px Geist Mono;fill:#9aa3ae}.axis line{stroke:#eef0f3}
+.edge{stroke:#d9dde3;stroke-width:1}.edge.ref{stroke:#cfd8e6}.edge.cit{stroke:#f1d3bf}
+.node{cursor:pointer;transition:opacity .2s}.node circle{stroke:#fff;stroke-width:1.5}
+.node.origin circle{fill:var(--m);stroke:#fff;stroke-width:3}
+.node.ref circle{fill:var(--n)}.node.cit circle{fill:var(--o)}
+.node:hover circle{stroke:var(--ink);stroke-width:2}
+.node text{font:600 11px Geist;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.dim .node:not(.hl){opacity:.25}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;max-width:300px;opacity:0;transition:opacity .12s}
+.legend{position:absolute;left:14px;top:12px;display:flex;gap:14px;font-size:12.5px;color:var(--mute);background:#ffffffd9;padding:4px 8px;border-radius:8px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);background:#fffc;font-size:14px}
+.side{padding:14px;overflow:auto;max-height:540px}
+.side h3{font-size:16px;line-height:1.3;margin:4px 0 4px;letter-spacing:-.01em}
+.meta{color:var(--mute);font-size:13px}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.k div{background:var(--soft);border-radius:10px;padding:8px}.k b{display:block;font-size:18px}.k span{font-size:11.5px;color:var(--mute)}
+.lab{font:600 11px Geist Mono;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+.li{display:flex;gap:8px;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:13px;line-height:1.3}
+.li:hover{background:var(--soft)}.li i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px}
+.li small{color:var(--mute);display:block}
+.gate{position:absolute;right:16px;bottom:16px;left:16px;background:#fff;border:1px solid #e7c9d2;border-radius:14px;padding:14px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 20px 40px -24px #a53e5a66}
+.gate.on{display:flex}.gate p{margin:0;font-size:14px}
+section{max-width:1240px;margin:0 auto;padding:44px 24px 10px}
+h2{font-size:30px;letter-spacing:-.03em;margin:0 0 10px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cols div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.cols b{display:block;margin-bottom:4px}
+.cta{max-width:1240px;margin:34px auto 0;padding:0 24px}
+.cta>div{background:var(--ink);color:#fff;border-radius:20px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.cta h3{margin:0;font-size:24px;letter-spacing:-.02em}.cta p{margin:6px 0 0;color:#b7bfca}
+.cta a{display:inline-block;margin:4px;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;background:#fff;color:var(--ink)}.cta a.o{background:transparent;color:#fff;border:1px solid #3a4557}
+footer{max-width:1240px;margin:0 auto;padding:18px 24px 40px;color:var(--mute);font-size:12.5px}
+@media(max-width:920px){.main{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line)}.ba,.cols{grid-template-columns:1fr}.nav .r a:not(.btn){display:none}}
+</style></head><body>
+<div class="nav"><div class="brand">Answer<i>This</i> <span style="font-weight:400;color:var(--mute);font-size:13px">· concept</span></div>
+ <div class="r"><a href="#why">Why</a><a href="#how">How it works</a><a class="btn" href="https://answerthis.io" rel="noopener">Start for free</a></div></div>
+
+<div class="hero">
+ <span class="pill">Rebuilt page: <b>answerthis.io/citation-map</b></span>
+ <h1>Citation maps. Live, before anyone signs up.</h1>
+ <p class="lede">Type any paper below. The map draws in a few seconds from 250M+ open records, then asks people to sign up when they want to save it.</p>
+ <div class="ba">
+  <div class="now"><div class="t">Today on /citation-map</div>Headline, feature list, a “Start for free” button. A visitor searching “citation map” never sees a map on the page.</div>
+  <div class="new"><div class="t">Rebuilt</div>The map is the first screen. Three clicks of real value, then “save this map” sends them to signup with intent.</div>
+ </div>
+</div>
+
+<div class="app"><div class="box">
+ <form class="bar" id="f"><input id="q" placeholder="Paste a DOI or a paper title" autocomplete="off" value="10.1136/bmj.n71"><button class="btn">Map it</button></form>
+ <div class="chips">Try:
+  <button data-q="10.1136/bmj.n71">PRISMA 2020 statement</button>
+  <button data-q="Attention is all you need">Attention is all you need</button>
+  <button data-q="10.1038/s41586-021-03819-2">AlphaFold</button>
+  <button data-q="CRISPR Cas9 programmable dual-RNA-guided DNA endonuclease">CRISPR-Cas9 (2012)</button>
+ </div>
+ <div class="main">
+  <div class="stage" id="stage">
+   <div class="legend"><span style="--c:var(--n)">builds on (references)</span><span style="--c:var(--m)">your paper</span><span style="--c:var(--o)">built on it (top citing)</span></div>
+   <svg id="svg" viewBox="0 0 900 540" preserveAspectRatio="xMidYMid meet"></svg>
+   <div class="tip" id="tip"></div>
+   <div class="load" id="load">Mapping…</div>
+   <div class="gate" id="gate"><p><b>Save this map</b> to your library, export it, and keep exploring.</p><a class="btn" href="https://answerthis.io" rel="noopener">Start for free</a></div>
+  </div>
+  <div class="side" id="side"></div>
+ </div>
+</div></div>
+
+<section id="why">
+ <h2>Why this page should show the map first</h2>
+ <div class="cols">
+  <div><b>Searchers want the thing</b>Someone typing “citation map” wants to see one now. A demo on the first screen answers the search and keeps them on the page.</div>
+  <div><b>Signup after the “aha”</b>The ask moves from the first second to the moment they want to save the map, when they already care.</div>
+  <div><b>Same pattern for every tool</b>This page works as a template for the other feature pages: let people try it first, then ask them to save their work.</div>
+ </div>
+</section>
+<section id="how">
+ <h2>How this version works</h2>
+ <div class="cols">
+  <div><b>Open data, no key</b>OpenAlex works API: title or DOI lookup, references, and the 24 most-cited papers that cite it.</div>
+  <div><b>Timeline layout</b>X is publication year, height is citations (log scale), size is influence. Click any dot to re-center the map on it.</div>
+  <div><b>Drop-in</b>One static page today. It ports to a Next.js route with the same fetches and an SVG component.</div>
+ </div>
+</section>
+<div class="cta"><div><div><h3>I'd build the real one into your Next.js app.</h3><p>5 years building front ends and full stack. Remote, can start now.</p></div>
+ <div><a href="mailto:chindhru@gmail.com?subject=AnswerThis%20citation%20map">Email Dhruv</a><a class="o" href="https://github.com/dhruvpaleja">GitHub</a><a class="o" href="https://dhruvpaleja.vercel.app">Portfolio</a></div></div></div>
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with AnswerThis. Data from OpenAlex (CC0), fetched live in your browser. “Today” describes answerthis.io/citation-map as checked on 5 Dec 2026.</footer>
+
+<script>
+const API='https://api.openalex.org', SEL='id,doi,title,display_name,publication_year,cited_by_count,authorships,primary_location,referenced_works';
+const svg=document.getElementById('svg'), side=document.getElementById('side'), tip=document.getElementById('tip'), load=document.getElementById('load'), gate=document.getElementById('gate');
+const cache=new Map(); let clicks=0;
+const sid=u=>u.split('/').pop();
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function j(u){if(cache.has(u))return cache.get(u);const r=await fetch(u);if(!r.ok)throw new Error(r.status);const d=await r.json();cache.set(u,d);return d}
+async function find(q){
+ q=q.trim(); const doi=q.match(/10\.\d{4,9}\/\S+/);
+ if(/^W\d+$/i.test(q)) return j(`${API}/works/${q}?select=${SEL}`);
+ if(doi) return j(`${API}/works/doi:${encodeURIComponent(doi[0])}?select=${SEL}`);
+ const d=await j(`${API}/works?search=${encodeURIComponent(q)}&per_page=1&select=${SEL}`); if(!d.results.length) throw new Error('none'); return d.results[0];
+}
+async function refs(w){
+ const ids=(w.referenced_works||[]).map(sid).slice(0,100); if(!ids.length) return [];
+ const out=[]; for(let i=0;i<ids.length;i+=50){const d=await j(`${API}/works?filter=openalex:${ids.slice(i,i+50).join('|')}&per_page=50&select=${SEL}`); out.push(...d.results)}
+ return out.sort((a,b)=>b.cited_by_count-a.cited_by_count).slice(0,24);
+}
+async function cits(w){const d=await j(`${API}/works?filter=cites:${sid(w.id)}&sort=cited_by_count:desc&per_page=24&select=${SEL}`);return d.results}
+const au=w=>{const a=w.authorships||[];return a.length?(a[0].author.display_name.split(' ').pop()+(a.length>1?' et al.':'')):''};
+const ven=w=>w.primary_location?.source?.display_name||'';
+const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'K':String(n);
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+
+async function map(q){
+ load.style.display='flex'; load.textContent='Mapping…';
+ try{
+  const w=await find(q); const [R,C]=await Promise.all([refs(w),cits(w)]);
+  draw(w,R,C); list(w,R,C); document.getElementById('q').value=w.doi?w.doi.replace('https://doi.org/',''):w.display_name;
+  load.style.display='none';
+ }catch(e){load.textContent='Couldn’t find that paper. Try a DOI or a fuller title.'}
+}
+function draw(w,R,C){
+ const W=900,H=540,P={l:48,r:24,t:44,b:34};
+ const all=[w,...R,...C].filter(x=>x.publication_year);
+ let y0=Math.min(...all.map(x=>x.publication_year)), y1=Math.max(...all.map(x=>x.publication_year)); if(y1===y0){y0--;y1++}
+ const cmax=Math.max(...all.map(x=>x.cited_by_count),10);
+ const X=y=>P.l+(y-y0)/(y1-y0)*(W-P.l-P.r);
+ const Y=c=>H-P.b-(Math.log10(c+1)/Math.log10(cmax+1))*(H-P.t-P.b);
+ const rad=c=>3+Math.sqrt(c/cmax)*16;
+ let g=`<g class="axis">`; const step=Math.max(1,Math.ceil((y1-y0)/9));
+ for(let y=y0;y<=y1;y+=step){g+=`<line x1="${X(y)}" x2="${X(y)}" y1="${P.t}" y2="${H-P.b}"/><text x="${X(y)}" y="${H-12}" text-anchor="middle">${y}</text>`}
+ [10,100,1000,10000,100000].filter(c=>c<cmax).forEach(c=>{g+=`<text x="6" y="${Y(c)+4}">${fmt(c)}</text>`}); g+=`</g>`;
+ const pos=new Map();
+ const place=(x,k)=>{const j=(hash(x.id)%17-8);pos.set(x.id,{x:X(x.publication_year)+j,y:Y(x.cited_by_count)+(hash(x.id+'y')%11-5),k})};
+ R.forEach(x=>x.publication_year&&place(x,'ref')); C.forEach(x=>x.publication_year&&place(x,'cit')); pos.set(w.id,{x:X(w.publication_year),y:Y(w.cited_by_count),k:'origin'});
+ const o=pos.get(w.id); let e='';
+ for(const [id,p] of pos) if(id!==w.id) e+=`<line class="edge ${p.k}" x1="${o.x}" y1="${o.y}" x2="${p.x}" y2="${p.y}"/>`;
+ const by=new Map(all.map(x=>[x.id,x])); let n='';
+ const top=new Set([...R].slice(0,3).concat(C.slice(0,3)).map(x=>x.id));
+ for(const [id,p] of [...pos].sort((a,b)=>a[1].k==='origin'?1:-1)){const x=by.get(id); const r=p.k==='origin'?Math.max(10,rad(x.cited_by_count)):rad(x.cited_by_count);
+  const lab=(p.k==='origin'||top.has(id))?`<text x="${p.x+r+4}" y="${p.y+4}">${esc(au(x))} ${x.publication_year}</text>`:'';
+  n+=`<g class="node ${p.k}" data-id="${sid(id)}"><circle cx="${p.x}" cy="${p.y}" r="${r}"/>${lab}</g>`}
+ svg.innerHTML=g+e+n;
+ svg.querySelectorAll('.node').forEach(el=>{const x=by.get('https://openalex.org/'+el.dataset.id);
+  el.addEventListener('mousemove',ev=>{const b=document.getElementById('stage').getBoundingClientRect();tip.style.left=Math.min(ev.clientX-b.left+12,b.width-310)+'px';tip.style.top=(ev.clientY-b.top+12)+'px';tip.innerHTML=`<b>${esc(x.display_name)}</b><br>${esc(au(x))} · ${x.publication_year} · ${fmt(x.cited_by_count)} citations`;tip.style.opacity=1});
+  el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  el.addEventListener('click',()=>recenter(el.dataset.id))});
+}
+function list(w,R,C){
+ const li=(x,c)=>`<div class="li" data-id="${sid(x.id)}"><i style="background:${c}"></i><div>${esc(x.display_name)}<small>${esc(au(x))} · ${x.publication_year||''} · ${fmt(x.cited_by_count)} cites</small></div></div>`;
+ side.innerHTML=`<div class="lab">Origin paper</div><h3>${esc(w.display_name)}</h3><div class="meta">${esc(au(w))} · ${w.publication_year} · ${esc(ven(w))}</div>
+ <div class="k"><div><b>${fmt(w.cited_by_count)}</b><span>citations</span></div><div><b>${(w.referenced_works||[]).length}</b><span>references</span></div><div><b>${R.length+C.length}</b><span>on map</span></div></div>
+ <div class="lab">Most influential it builds on</div>${R.slice(0,5).map(x=>li(x,'var(--n)')).join('')}
+ <div class="lab">Most-cited work built on it</div>${C.slice(0,5).map(x=>li(x,'var(--o)')).join('')}`;
+ side.querySelectorAll('.li').forEach(el=>el.addEventListener('click',()=>recenter(el.dataset.id)));
+}
+function recenter(id){clicks++; if(clicks>=3) gate.classList.add('on'); map(id)}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();map(document.getElementById('q').value)});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.getElementById('q').value=b.dataset.q;map(b.dataset.q)}));
+map('10.1136/bmj.n71');
+</script>
+</body></html>
