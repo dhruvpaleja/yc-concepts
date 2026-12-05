@@ -1,85 +1,121 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flick Shorts plan · concept by Dhruv Paleja</title>
+<title>Flick Shorts, recut · by Dhruv Paleja</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Hina+Mincho&display=swap" rel="stylesheet">
+<meta property="og:title" content="Five Flick Shorts hiding in your 62K-view video">
+<meta property="og:image" content="/og.png">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Hina+Mincho&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAF8ED;--ink:#1C0F09;--mute:#5F524B;--line:#1C0F0926;--soft:#ECE7E5;--hl:#FFF8A7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,sans-serif}
+:root{--bg:#FAF8ED;--ink:#1C0F09;--mute:#5F524B;--line:#1C0F0926;--hl:#FFF8A7;--card:#fff}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,sans-serif}
 ::selection{background:var(--hl)}
-.wrap{max-width:860px;margin:0 auto;padding:48px 20px 80px}
-h1,h2{font-family:"Hina Mincho",serif;font-weight:400;letter-spacing:-.01em}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:.2em 0 .4em}h2{font-size:26px;margin:56px 0 12px}
-.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--mute)}
-.lede{font-size:19px;color:var(--mute);max-width:680px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
-.stat{background:var(--bg);padding:18px}.stat b{display:block;font-family:"Hina Mincho",serif;font-size:34px;font-weight:400}.stat span{font-size:13px;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mute)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.low td{color:#9b8f88}
-.cut{border:1px solid var(--line);padding:20px 22px;margin:16px 0;background:#fff}
-.cut h3{margin:0 0 4px;font-size:18px;font-weight:600}.cut .tc{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
-.hook{display:inline-block;background:var(--ink);color:var(--bg);padding:6px 12px;margin:12px 0 8px;font-weight:500}
-.cut p{margin:6px 0}.cut a{color:var(--ink)}
-ul{padding-left:20px}li{margin:6px 0}
-a.btn{display:inline-block;border:1px solid var(--ink);padding:8px 14px;border-radius:2px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 6px 4px 0}
-footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-</style></head><body><div class="wrap">
-<div class="kicker">Concept for Flick · YouTube Shorts</div>
-<h1>Your best Short is already inside your best video.</h1>
-<p class="lede">"Making AI Animation with a Traditional Animator's Mindset" has 62K views, about 13× the median of your recent long-form uploads. Your last 13 Shorts average about 270 views, and seven of them are "Game Design Workflows PT 1–7". Below are five standalone Shorts cut from the 62K video, each with its own hook and a clean ending.</p>
+a{color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto;padding:18px 24px;font-size:14px;color:var(--mute)}
+.top b{font-family:"Hina Mincho",serif;font-size:22px;color:var(--ink);font-weight:400}
+.hero{max-width:1180px;margin:0 auto;padding:10px 24px 40px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+h1{font-family:"Hina Mincho",serif;font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--mute);margin:0 0 24px;max-width:520px}
+.nums{display:flex;gap:28px;flex-wrap:wrap}.nums div{border-top:1px solid var(--ink);padding-top:8px;min-width:120px}
+.nums b{display:block;font-family:"Hina Mincho",serif;font-size:34px;font-weight:400;line-height:1.1}.nums span{font-size:13px;color:var(--mute)}
+.ba{display:flex;gap:22px;justify-content:center;align-items:flex-end}
+.col{text-align:center}.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.tag.now{color:#a2958d}.tag.new{color:var(--ink);font-weight:600}
+.phone{position:relative;width:250px;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#111;border:7px solid var(--ink);box-shadow:0 30px 60px -30px #1c0f0966}
+.phone.small{width:190px;opacity:.75;filter:grayscale(.6)}
+.phone iframe{position:absolute;top:0;left:50%;height:100%;aspect-ratio:16/9;width:auto;transform:translateX(-50%);border:0;pointer-events:none}
+.phone .cover{position:absolute;inset:0;background:linear-gradient(180deg,#0008 0,#0000 30%,#0000 62%,#000a 100%);pointer-events:none}
+.hook{position:absolute;top:22px;left:14px;right:14px;color:#FAF8ED;font-weight:700;font-size:19px;line-height:1.15;text-shadow:0 2px 10px #000a;text-align:left}
+.cap{position:absolute;bottom:58px;left:12px;right:12px;text-align:center;pointer-events:none}
+.cap span{background:var(--hl);color:var(--ink);font-weight:700;font-size:16px;padding:3px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
+.meta{position:absolute;bottom:14px;left:14px;right:14px;color:#FAF8EDcc;font-size:12px;text-align:left}
+.old{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:18px;background:#2b2420;color:#cfc6bf;text-align:left;font-size:14px}
+.old b{font-size:17px;color:#e8e1db;margin-bottom:8px;display:block}
+.old .v{position:absolute;bottom:14px;left:18px;font-size:13px}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;z-index:3}
+.play span{background:#FAF8EDee;color:var(--ink);border-radius:999px;padding:10px 16px;font:600 14px Jost}
+.playing .play{display:none}
+section{max-width:1180px;margin:0 auto;padding:40px 24px}
+h2{font-family:"Hina Mincho",serif;font-weight:400;font-size:34px;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}
+.grid .phone{width:100%}
+.grid .info{margin-top:12px;font-size:14px}.grid .info b{display:block;font-size:15px}.grid .info code{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.rules div{background:var(--bg);padding:18px}.rules b{display:block;margin-bottom:4px}
+.cta{background:var(--ink);color:var(--bg);text-align:center;padding:56px 24px}
+.cta h2{color:var(--bg)}.cta a{display:inline-block;margin:8px;padding:12px 20px;border:1px solid var(--bg);color:var(--bg);text-decoration:none;border-radius:2px;font-weight:500}
+.cta a.p{background:var(--bg);color:var(--ink)}
+footer{max-width:1180px;margin:0 auto;padding:22px 24px 40px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.phone{width:200px}.phone.small{width:150px}.hook{font-size:16px}}
+</style></head><body>
+<div class="top"><b>Flick</b><span>Shorts recut · a concept by Dhruv Paleja</span></div>
 
-<div class="stats">
-<div class="stat"><b>62K</b><span>views on the Simai tutorial</span></div>
-<div class="stat"><b>~4.7K</b><span>median of your 11 newest long-form videos</span></div>
-<div class="stat"><b>~270</b><span>average of your last 13 Shorts</span></div>
-<div class="stat"><b>59–165</b><span>range for the 7 "PT" Shorts</span></div>
+<div class="hero">
+ <div>
+  <h1>Your 62K-view video has five Shorts hiding in it.</h1>
+  <p class="lede">The animator-mindset tutorial is your most watched upload. Your recent Shorts average about 270 views. I picked five moments that stand on their own and framed them as Shorts you can play right here.</p>
+  <div class="nums">
+   <div><b>62K</b><span>views, Simay's tutorial</span></div>
+   <div><b>~270</b><span>avg, last 13 Shorts</span></div>
+   <div><b>59</b><span>views on "PT 5"</span></div>
+  </div>
+ </div>
+ <div class="ba">
+  <div class="col"><div class="tag now">Now</div>
+   <div class="phone small"><div class="old"><b>Game Design Workflows for AI Film PT 5</b>Part five of seven. Makes sense only if you saw parts one to four.<span class="v">59 views</span></div></div></div>
+  <div class="col"><div class="tag new">Recut</div>
+   <div class="phone" data-id="zakFNEOPq0M" data-s="205" data-e="226">
+    <div class="cover"></div><div class="hook">AI fills every gap with something generic.</div>
+    <div class="cap"><span>Real photos give you the details it can't guess.</span></div>
+    <div class="meta">@Flickart-ai · 0:21</div>
+    <button class="play" aria-label="Play"><span>▶ Play cut</span></button></div></div>
+ </div>
 </div>
 
-<h2>What the Shorts tab shows</h2>
-<p>Counts as shown on youtube.com/@Flickart-ai/shorts on 5 Dec 2026.</p>
-<table><tr><th>Short</th><th class="n">Views</th></tr>
-<tr><td>AI Filmmaking is hard.</td><td class="n">1.3K</td></tr>
-<tr><td>Visual Styling for AI Images, Made Easy</td><td class="n">1.2K</td></tr>
-<tr><td>Krea 3 is here</td><td class="n">917</td></tr>
-<tr><td>No idea how to start making films with AI?</td><td class="n">873</td></tr>
-<tr><td>5 Levels to AI Filmmaking (LEVEL 1)</td><td class="n">490</td></tr>
-<tr class="low"><td>Game Design Workflows for AI Film PT 1 … PT 7</td><td class="n">59–165</td></tr>
-</table>
-<p>The Shorts that work are a single, complete statement ("AI Filmmaking is hard."). The serialized ones assume the viewer saw the last part, and the Shorts feed almost never shows them in order. So: one idea per Short, no part numbers, payoff inside 30 seconds.</p>
+<section>
+ <h2>All five cuts</h2>
+ <p class="sub">Each one plays the exact segment from the public video. Hook on screen in the first second, one idea, a clean ending. No part numbers.</p>
+ <div class="grid">
+  <div><div class="phone" data-id="zakFNEOPq0M" data-s="205" data-e="226"><div class="cover"></div><div class="hook">AI fills every gap with something generic.</div><div class="cap"><span>Real photos give you the details it can't guess.</span></div><button class="play"><span>▶ Play</span></button></div>
+   <div class="info"><b>1 · Why your AI film looks generic</b><code>3:25 → 3:46</code></div></div>
+  <div><div class="phone" data-id="zakFNEOPq0M" data-s="277" data-e="305"><div class="cover"></div><div class="hook">Can you spot your character from across a corridor?</div><div class="cap"><span>Starting with the silhouette.</span></div><button class="play"><span>▶ Play</span></button></div>
+   <div class="info"><b>2 · The silhouette test</b><code>4:37 → 5:05</code></div></div>
+  <div><div class="phone" data-id="zakFNEOPq0M" data-s="316" data-e="338"><div class="cover"></div><div class="hook">The ferret kept ending up on the wrong shoulder.</div><div class="cap"><span>In animation, that's called continuity.</span></div><button class="play"><span>▶ Play</span></button></div>
+   <div class="info"><b>3 · The continuity mistake</b><code>5:16 → 5:38</code></div></div>
+  <div><div class="phone" data-id="zakFNEOPq0M" data-s="372" data-e="404"><div class="cover"></div><div class="hook">Redrawing a panel takes seconds. Regenerating a shot doesn't.</div><div class="cap"><span>Green for camera. Purple for character.</span></div><button class="play"><span>▶ Play</span></button></div>
+   <div class="info"><b>4 · Storyboards first</b><code>6:12 → 6:44</code></div></div>
+  <div><div class="phone" data-id="zakFNEOPq0M" data-s="426" data-e="459"><div class="cover"></div><div class="hook">I skipped one reference and the lights went out.</div><div class="cap"><span>Whatever isn't in your references, the model guesses.</span></div><button class="play"><span>▶ Play</span></button></div>
+   <div class="info"><b>5 · The missing reference</b><code>7:06 → 7:39</code></div></div>
+ </div>
+</section>
 
-<h2>Five cuts from the 62K video</h2>
+<section>
+ <h2>The rule set I'd edit to</h2>
+ <div class="rules">
+  <div><b>One idea per Short</b>Never "PT 3". Someone new to the channel should get it.</div>
+  <div><b>Hook in 1 second</b>On-screen line first, finished cinematic frame, never the UI.</div>
+  <div><b>Captions in your type</b>Jost, cream and brown, a yellow highlight like your site's selection colour.</div>
+  <div><b>3–5 cuts per upload</b>Shipped within 48 hours of every long-form video.</div>
+ </div>
+</section>
 
-<div class="cut"><h3>1 · "Why your AI film looks generic"</h3><div class="tc">3:25 → 3:46 · ~21 s · <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&t=205s">watch the source moment</a></div>
-<div class="hook">AI fills every gap with something generic.</div>
-<p>Open on Simai's line, then the real train photos next to the generic AI version. Ends on "Real photos give you the details it can't guess." Loops cleanly back to the hook.</p></div>
-
-<div class="cut"><h3>2 · The far-away silhouette test</h3><div class="tc">4:37 → 5:05 · ~28 s · <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&t=277s">source</a></div>
-<div class="hook">Can you recognise your character from across a corridor?</div>
-<p>Tall-thin detective, short-big detective, Tom's big hat, the white ferret. Each reveal lands on a beat. Caption the question first, then show the answer.</p></div>
-
-<div class="cut"><h3>3 · The ferret on the wrong shoulder</h3><div class="tc">5:16 → 5:38 · ~22 s · <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&t=316s">source</a></div>
-<div class="hook">The continuity mistake AI makes every time.</div>
-<p>Show the error (ferret floating or on the wrong side), then the combined model sheet that fixed it. Animators share this kind of clip.</p></div>
-
-<div class="cut"><h3>4 · Storyboards are the cheapest step</h3><div class="tc">6:12 → 6:48 · ~30 s (trim 6 s) · <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&t=372s">source</a></div>
-<div class="hook">Redrawing a panel takes seconds. Regenerating a shot doesn't.</div>
-<p>Green for camera, purple for character, each panel becomes one prompt. Ends on the Flick canvas, which is the soft product moment.</p></div>
-
-<div class="cut"><h3>5 · Whatever isn't in your references, the model guesses</h3><div class="tc">7:06 → 7:39 · ~30 s · <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&t=426s">source</a></div>
-<div class="hook">I forgot one reference and the lights went out.</div>
-<p>The dark-train-car mistake, then Flick's free 3D stage as the fix. This one sells the product without saying "sign up".</p></div>
-
-<h2>House rules for every Short</h2>
-<ul>
-<li>No "PT 3" in the title. Each Short has to make sense to someone who has never seen the channel.</li>
-<li>The first frame is a finished, cinematic shot, never the UI. Text hook on screen inside 1 second.</li>
-<li>Word-by-word captions in Jost, cream on brown, matching the site.</li>
-<li>End on a loop or a one-line payoff. The full tutorial goes in the related-video link, not a spoken outro.</li>
-<li>Every long-form upload ships with 3–5 cuts like these within 48 hours.</li>
-</ul>
-
-<p style="margin-top:36px">I'd cut these five as a paid test this week, plus the same treatment for the next two long-form uploads.</p>
-<p><a class="btn" href="mailto:chindhru@gmail.com?subject=Flick%20shorts">Email Dhruv</a><a class="btn" href="https://dhruvpaleja.vercel.app">Portfolio</a><a class="btn" href="https://drive.google.com/drive/folders/187ORd6JUPCZPvcImdF42Nww8RJjVM_7t">Video samples</a></p>
-
-<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Flick. View counts are public numbers read on 5 Dec 2026; timestamps refer to the public video zakFNEOPq0M.</footer>
-</div></body></html>
+<div class="cta">
+ <h2>I'd cut these five as a paid test this week.</h2>
+ <p>2 years editing short-form in Premiere, DaVinci and CapCut. Remote, can start now.</p>
+ <a class="p" href="mailto:chindhru@gmail.com?subject=Flick%20shorts">Email Dhruv</a>
+ <a href="https://drive.google.com/drive/folders/187ORd6JUPCZPvcImdF42Nww8RJjVM_7t">AI ad samples</a>
+ <a href="https://dhruvpaleja.vercel.app">Portfolio</a>
+</div>
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Flick. Segments play from Flick's public YouTube video zakFNEOPq0M; view counts read from the public channel on 5 Dec 2026.</footer>
+<script>
+document.querySelectorAll('.phone[data-id]').forEach(p=>{
+ p.querySelector('.play').addEventListener('click',()=>{
+  document.querySelectorAll('.phone.playing').forEach(o=>{o.classList.remove('playing');o.querySelector('iframe')?.remove()});
+  const f=document.createElement('iframe');
+  f.allow='autoplay; encrypted-media';
+  f.src=`https://www.youtube-nocookie.com/embed/${p.dataset.id}?start=${p.dataset.s}&end=${p.dataset.e}&autoplay=1&controls=0&modestbranding=1&rel=0&playsinline=1`;
+  p.prepend(f);p.classList.add('playing');
+ });
+});
+</script>
+</body></html>
