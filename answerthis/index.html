@@ -7,31 +7,31 @@
 :root{--ink:#111928;--mute:#637381;--line:#e6e8ec;--soft:#f6f5f1;--bg:#fbfaf7;--m:#a53e5a;--m2:#f6e9ed;--o:#e0742e;--n:#2f4a73}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif}
 a{color:inherit}
-.nav{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:16px 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:12px 24px}
 .brand{font-weight:700;font-size:19px;letter-spacing:-.02em}.brand i{font-style:normal;color:var(--m)}
 .nav .r{display:flex;gap:22px;align-items:center;color:var(--mute);font-size:14px}
 .btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:10px 16px;font:600 14px Geist;cursor:pointer}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.hero{max-width:1240px;margin:0 auto;padding:18px 24px 8px;display:grid;grid-template-columns:1fr;gap:10px}
+.hero{max-width:1240px;margin:0 auto;padding:6px 24px 0;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:end}
 .pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mute);width:max-content}
 .pill b{color:var(--m)}
-h1{font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.035em;margin:8px 0 6px;font-weight:600}
-.lede{color:var(--mute);font-size:18px;max-width:760px;margin:0}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 4px}
-.ba div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:14px}
+h1{font-size:clamp(30px,3.4vw,44px);line-height:1.04;letter-spacing:-.035em;margin:8px 0 6px;font-weight:600}
+.lede{color:var(--mute);font-size:16px;max-width:620px;margin:0}
+.ba{display:grid;grid-template-columns:1fr;gap:8px;margin:0}
+.ba>div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;font-size:13px;line-height:1.4}
 .ba .t{font:600 11px Geist Mono;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .ba .now .t{color:#9aa3ae}.ba .new{border-color:#e7c9d2;background:var(--m2)}.ba .new .t{color:var(--m)}
-.app{max-width:1240px;margin:14px auto 0;padding:0 24px}
+.app{max-width:1240px;margin:12px auto 0;padding:0 24px}
 .box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -40px #11192855;overflow:hidden}
-.bar{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .bar input{flex:1;min-width:240px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:15px Geist;outline:none}
 .bar input:focus{border-color:var(--m);box-shadow:0 0 0 3px var(--m2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);align-items:center}
 .chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:13px Geist;cursor:pointer;color:var(--ink)}
 .chips button:hover{border-color:var(--m);color:var(--m)}
-.main{display:grid;grid-template-columns:1fr 330px;min-height:540px}
+.main{display:grid;grid-template-columns:1fr 330px;min-height:470px}
 .stage{position:relative;border-right:1px solid var(--line)}
-svg{display:block;width:100%;height:540px}
+svg{display:block;width:100%;height:470px}
 .axis text{font:11px Geist Mono;fill:#9aa3ae}.axis line{stroke:#eef0f3}
 .edge{stroke:#d9dde3;stroke-width:1}.edge.ref{stroke:#cfd8e6}.edge.cit{stroke:#f1d3bf}
 .node{cursor:pointer;transition:opacity .2s}.node circle{stroke:#fff;stroke-width:1.5}
@@ -44,7 +44,7 @@ svg{display:block;width:100%;height:540px}
 .legend{position:absolute;left:14px;top:12px;display:flex;gap:14px;font-size:12.5px;color:var(--mute);background:#ffffffd9;padding:4px 8px;border-radius:8px}
 .legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
 .load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);background:#fffc;font-size:14px}
-.side{padding:14px;overflow:auto;max-height:540px}
+.side{padding:14px;overflow:auto;max-height:470px}
 .side h3{font-size:16px;line-height:1.3;margin:4px 0 4px;letter-spacing:-.01em}
 .meta{color:var(--mute);font-size:13px}
 .k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
@@ -64,15 +64,15 @@ h2{font-size:30px;letter-spacing:-.03em;margin:0 0 10px;font-weight:600}
 .cta h3{margin:0;font-size:24px;letter-spacing:-.02em}.cta p{margin:6px 0 0;color:#b7bfca}
 .cta a{display:inline-block;margin:4px;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;background:#fff;color:var(--ink)}.cta a.o{background:transparent;color:#fff;border:1px solid #3a4557}
 footer{max-width:1240px;margin:0 auto;padding:18px 24px 40px;color:var(--mute);font-size:12.5px}
-@media(max-width:920px){.main{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line)}.ba,.cols{grid-template-columns:1fr}.nav .r a:not(.btn){display:none}}
+@media(max-width:920px){.hero{grid-template-columns:1fr}.main{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line)}.ba,.cols{grid-template-columns:1fr}.nav .r a:not(.btn){display:none}}
 </style></head><body>
 <div class="nav"><div class="brand">Answer<i>This</i> <span style="font-weight:400;color:var(--mute);font-size:13px">· concept</span></div>
  <div class="r"><a href="#why">Why</a><a href="#how">How it works</a><a class="btn" href="https://answerthis.io" rel="noopener">Start for free</a></div></div>
 
 <div class="hero">
- <span class="pill">Rebuilt page: <b>answerthis.io/citation-map</b></span>
+ <div><span class="pill">Rebuilt page: <b>answerthis.io/citation-map</b></span>
  <h1>Citation maps. Live, before anyone signs up.</h1>
- <p class="lede">Type any paper below. The map draws in a few seconds from 250M+ open records, then asks people to sign up when they want to save it.</p>
+ <p class="lede">Type any paper below. The map draws in seconds from 250M+ open records, then asks people to sign up when they want to save it.</p></div>
  <div class="ba">
   <div class="now"><div class="t">Today on /citation-map</div>Headline, feature list, a “Start for free” button. A visitor searching “citation map” never sees a map on the page.</div>
   <div class="new"><div class="t">Rebuilt</div>The map is the first screen. Three clicks of real value, then “save this map” sends them to signup with intent.</div>
@@ -90,7 +90,7 @@ footer{max-width:1240px;margin:0 auto;padding:18px 24px 40px;color:var(--mute);f
  <div class="main">
   <div class="stage" id="stage">
    <div class="legend"><span style="--c:var(--n)">builds on (references)</span><span style="--c:var(--m)">your paper</span><span style="--c:var(--o)">built on it (top citing)</span></div>
-   <svg id="svg" viewBox="0 0 900 540" preserveAspectRatio="xMidYMid meet"></svg>
+   <svg id="svg" viewBox="0 0 900 470" preserveAspectRatio="xMidYMid meet"></svg>
    <div class="tip" id="tip"></div>
    <div class="load" id="load">Mapping…</div>
    <div class="gate" id="gate"><p><b>Save this map</b> to your library, export it, and keep exploring.</p><a class="btn" href="https://answerthis.io" rel="noopener">Start for free</a></div>
@@ -147,28 +147,30 @@ async function map(q){
  load.style.display='flex'; load.textContent='Mapping…';
  try{
   const w=await find(q); const [R,C]=await Promise.all([refs(w),cits(w)]);
-  draw(w,R,C); list(w,R,C); document.getElementById('q').value=w.doi?w.doi.replace('https://doi.org/',''):w.display_name;
+  const F=draw(w,R,C); list(w,F[0],F[1]); document.getElementById('q').value=w.doi?w.doi.replace('https://doi.org/',''):w.display_name;
   load.style.display='none';
  }catch(e){load.textContent='Couldn’t find that paper. Try a DOI or a fuller title.'}
 }
 function draw(w,R,C){
- const W=900,H=540,P={l:48,r:24,t:44,b:34};
- const all=[w,...R,...C].filter(x=>x.publication_year);
+ const W=900,H=470,P={l:48,r:120,t:44,b:34};
+ R=R.filter(x=>x.publication_year&&x.publication_year<=w.publication_year); C=C.filter(x=>x.publication_year&&x.publication_year>=w.publication_year);
+ const all=[w,...R,...C];
  let y0=Math.min(...all.map(x=>x.publication_year)), y1=Math.max(...all.map(x=>x.publication_year)); if(y1===y0){y0--;y1++}
- const cmax=Math.max(...all.map(x=>x.cited_by_count),10);
+ const cmax=Math.max(...all.map(x=>x.cited_by_count),10), cmin=Math.max(1,Math.min(...all.map(x=>x.cited_by_count)));
+ const L=c=>Math.log10(Math.max(c,cmin)), lo=Math.floor(L(cmin)*2)/2, hi=L(cmax);
  const X=y=>P.l+(y-y0)/(y1-y0)*(W-P.l-P.r);
- const Y=c=>H-P.b-(Math.log10(c+1)/Math.log10(cmax+1))*(H-P.t-P.b);
+ const Y=c=>H-P.b-((L(c)-lo)/(hi-lo||1))*(H-P.t-P.b-10);
  const rad=c=>3+Math.sqrt(c/cmax)*16;
  let g=`<g class="axis">`; const step=Math.max(1,Math.ceil((y1-y0)/9));
  for(let y=y0;y<=y1;y+=step){g+=`<line x1="${X(y)}" x2="${X(y)}" y1="${P.t}" y2="${H-P.b}"/><text x="${X(y)}" y="${H-12}" text-anchor="middle">${y}</text>`}
- [10,100,1000,10000,100000].filter(c=>c<cmax).forEach(c=>{g+=`<text x="6" y="${Y(c)+4}">${fmt(c)}</text>`}); g+=`</g>`;
+ [1,10,100,1000,10000,100000].filter(c=>c<cmax&&L(c)>=lo).forEach(c=>{g+=`<text x="6" y="${Y(c)+4}">${fmt(c)}</text>`}); g+=`</g>`;
  const pos=new Map();
  const place=(x,k)=>{const j=(hash(x.id)%17-8);pos.set(x.id,{x:X(x.publication_year)+j,y:Y(x.cited_by_count)+(hash(x.id+'y')%11-5),k})};
  R.forEach(x=>x.publication_year&&place(x,'ref')); C.forEach(x=>x.publication_year&&place(x,'cit')); pos.set(w.id,{x:X(w.publication_year),y:Y(w.cited_by_count),k:'origin'});
  const o=pos.get(w.id); let e='';
  for(const [id,p] of pos) if(id!==w.id) e+=`<line class="edge ${p.k}" x1="${o.x}" y1="${o.y}" x2="${p.x}" y2="${p.y}"/>`;
  const by=new Map(all.map(x=>[x.id,x])); let n='';
- const top=new Set([...R].slice(0,3).concat(C.slice(0,3)).map(x=>x.id));
+ const top=new Set(R.slice(0,2).concat(C.slice(0,2)).map(x=>x.id));
  for(const [id,p] of [...pos].sort((a,b)=>a[1].k==='origin'?1:-1)){const x=by.get(id); const r=p.k==='origin'?Math.max(10,rad(x.cited_by_count)):rad(x.cited_by_count);
   const lab=(p.k==='origin'||top.has(id))?`<text x="${p.x+r+4}" y="${p.y+4}">${esc(au(x))} ${x.publication_year}</text>`:'';
   n+=`<g class="node ${p.k}" data-id="${sid(id)}"><circle cx="${p.x}" cy="${p.y}" r="${r}"/>${lab}</g>`}
@@ -177,6 +179,7 @@ function draw(w,R,C){
   el.addEventListener('mousemove',ev=>{const b=document.getElementById('stage').getBoundingClientRect();tip.style.left=Math.min(ev.clientX-b.left+12,b.width-310)+'px';tip.style.top=(ev.clientY-b.top+12)+'px';tip.innerHTML=`<b>${esc(x.display_name)}</b><br>${esc(au(x))} · ${x.publication_year} · ${fmt(x.cited_by_count)} citations`;tip.style.opacity=1});
   el.addEventListener('mouseleave',()=>tip.style.opacity=0);
   el.addEventListener('click',()=>recenter(el.dataset.id))});
+ return [R,C];
 }
 function list(w,R,C){
  const li=(x,c)=>`<div class="li" data-id="${sid(x.id)}"><i style="background:${c}"></i><div>${esc(x.display_name)}<small>${esc(au(x))} · ${x.publication_year||''} · ${fmt(x.cited_by_count)} cites</small></div></div>`;
