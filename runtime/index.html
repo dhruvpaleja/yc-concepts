@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A payment-ops skill for Runtime · by Dhruv Paleja</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2f4a3c;--o:#d95926;--ok:#199e70;--s1:#d5dccb;--s2:#eef1ea;--ink:#1d2520;--mute:#5f6b63;--line:#dfe4da;--b:#7fa2c9}
+*{box-sizing:border-box}html,body{margin:0}body{background:#f7f8f4;color:var(--ink);font:15px/1.55 Inter,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+.nav{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.nav b{font-size:18px;color:var(--g);letter-spacing:-.01em}
+.hero{max-width:1180px;margin:0 auto;padding:10px 24px 30px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+h1{font-family:Newsreader,serif;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.05;margin:0 0 14px;color:var(--g)}
+.lede{font-size:17px;color:var(--mute);margin:0 0 20px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:14px}
+.ba b{display:block;font:600 11px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:#98a39b;margin-bottom:4px}
+.ba .n{background:var(--g);color:#fff;border-color:var(--g)}.ba .n b{color:#9fd8bf}
+.btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{background:var(--g);color:#fff;text-decoration:none;font-weight:600;padding:11px 16px;border-radius:10px}.btn.o{background:#fff;color:var(--g);border:1px solid var(--line)}
+/* slack-ish window */
+.win{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -36px #2f4a3c66;overflow:hidden}
+.wh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.wh i{width:9px;height:9px;border-radius:50%;background:#e2e6df;display:inline-block}
+.msg{display:flex;gap:10px;padding:12px 16px}
+.av{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.msg .who{font-weight:700;font-size:14px}.msg .who small{font-weight:400;color:var(--mute);margin-left:6px}
+.app{font-size:10px;background:#e8ece4;color:var(--mute);border-radius:4px;padding:1px 5px;margin-left:6px;font-weight:600}
+.msg p{margin:3px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{font:600 11px "JetBrains Mono";color:var(--mute);text-transform:uppercase}
+.pill{font:600 11px Inter;border-radius:999px;padding:2px 8px}
+.br{background:#fbe4da;color:var(--o)}.wa{background:#fdf1d8;color:#a8670d}.okp{background:#dcf2e8;color:var(--ok)}
+.appr{border:1px solid #f2c9b6;background:#fff8f4;border-radius:12px;padding:10px 12px;margin-top:8px}
+.appr b{color:var(--o);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.appr .bt{display:flex;gap:8px;margin-top:8px}.appr span{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-weight:600;font-size:13px}
+.appr span.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.meta{color:var(--mute);font-size:12px;margin-top:6px}
+section{max-width:1180px;margin:0 auto;padding:30px 24px}
+h2{font-family:Newsreader,serif;font-weight:500;font-size:34px;margin:0 0 6px;color:var(--g)}
+.sub{color:var(--mute);margin:0 0 18px}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ev div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:13px "JetBrains Mono";display:flex;justify-content:space-between}
+.ev div b{color:var(--ok)}
+pre{background:#1f2a24;color:#dfe8e1;border-radius:14px;padding:16px;overflow:auto;font:12.5px/1.6 "JetBrains Mono"}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cta{max-width:1132px;margin:20px auto 0;background:var(--g);color:#fff;border-radius:22px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.cta h3{font-family:Newsreader,serif;font-weight:500;font-size:30px;margin:0}.cta p{margin:6px 0 0;color:#c4d4ca}
+.cta a{display:inline-block;margin:4px;background:#fff;color:var(--g);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px}.cta a.o{background:transparent;color:#fff;border:1px solid #4d6a5b}
+footer{max-width:1180px;margin:0 auto;padding:20px 24px 40px;color:var(--mute);font-size:12.5px}
+@media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.ba{grid-template-columns:1fr}}
+</style></head><body>
+<div class="nav"><b>Runtime · skills</b><span>forward-deployed concept · Dhruv Paleja</span></div>
+<div class="hero">
+ <div>
+  <h1>Your public skills repo is one README. Here's the first skill, with its evals passing.</h1>
+  <p class="lede"><span class="mono">runtm-ai/skills</span> has held only a README since May. I wrote an ACH return-triage skill in your SKILL.md format, with fixtures, expected outputs and a deterministic check, the way your eval docs describe.</p>
+  <div class="ba"><div><b>Today</b>runtm-ai/skills: README.md, “Runtime Managed Public Skills”.</div><div class="n"><b>Ready to import</b>ach-return-triage: script, references, 16 eval cases, 16 passing.</div></div>
+  <div class="btns"><a class="btn" href="https://github.com/dhruvpaleja/runtime-skills/tree/main/ach-return-triage">See the skill on GitHub</a><a class="btn o" href="#evals">Eval results</a></div>
+ </div>
+ <div class="win">
+  <div class="wh"><i></i><i></i><i></i>&nbsp;# payment-ops</div>
+  <div class="msg"><div class="av" style="background:#7fa2c9">MR</div><div><div class="who">Maya <small>9:12 AM</small></div><p>@Payment Ops which originators are over Nacha return thresholds this period?</p></div></div>
+  <div class="msg"><div class="av" style="background:var(--g)">PO</div><div style="flex:1"><div class="who">Payment Ops<span class="app">APP</span> <small>9:12 AM</small></div>
+   <p>Ran <span class="mono">ach-return-triage</span> over the last 60 days (as of 5 Dec):</p>
+   <table><tr><th>Originator</th><th>Unauth.</th><th>Admin.</th><th>Overall</th><th>Driver</th></tr>
+    <tr><td>a1</td><td><span class="pill br">0.70%</span></td><td>0.00%</td><td>0.70%</td><td class="mono">R10 ×7</td></tr>
+    <tr><td>b2</td><td>0.00%</td><td><span class="pill wa">2.50%</span></td><td>2.50%</td><td class="mono">R03 ×25</td></tr>
+    <tr><td>c3</td><td>0.00%</td><td>0.00%</td><td><span class="pill okp">1.00%</span></td><td class="mono">R01 ×10</td></tr></table>
+   <p><b>a1</b> is over the 0.5% unauthorized limit, all customer-says-unauthorized returns. <b>b2</b> is on watch for account-data returns: ask them to validate accounts before resubmitting.</p>
+   <div class="appr"><b>Approval needed</b><div>Pause new debits for originator a1 and request proof of authorization for the 7 returned entries.</div><div class="bt"><span class="y">Approve</span><span>Deny</span></div></div>
+   <div class="meta">1 script run · numbers from out/rates.json · fixture data, not a real customer</div>
+  </div></div>
+ </div>
+</div>
+
+<section id="evals">
+ <h2>16 eval cases, all passing</h2>
+ <p class="sub">Unit tests at the bottom of your pyramid: one behavior per case, an exact expected <span class="mono">rates.json</span>, compared by <span class="mono">same_json.py</span>. Run with <span class="mono">python3 evals/checks/run_all.py</span>.</p>
+ <div class="ev">
+  <div>clean<b>PASS</b></div><div>unauth-breach<b>PASS</b></div><div>unauth-watch<b>PASS</b></div><div>unauth-boundary (=0.5%)<b>PASS</b></div>
+  <div>admin-breach<b>PASS</b></div><div>overall-breach<b>PASS</b></div><div>outside-window<b>PASS</b></div><div>duplicate-entry<b>PASS</b></div>
+  <div>lowercase-codes<b>PASS</b></div><div>missing-column → stops<b>PASS</b></div><div>missing-returns-file → stops<b>PASS</b></div><div>portfolio-sort<b>PASS</b></div>
+  <div>zero-forwarded<b>PASS</b></div><div>r11-unauthorized<b>PASS</b></div><div>r51-unauthorized<b>PASS</b></div><div>custom-threshold<b>PASS</b></div>
+ </div>
+ <p class="sub" style="margin-top:12px">Plus 7 trigger prompts: 3 that should load the skill, 4 neighbours that shouldn't (card declines, chargebacks, Visa dispute ratio, payout reconciliation).</p>
+</section>
+<section>
+ <div class="cols">
+  <div><h2>How it behaves</h2><p class="sub">The agent never computes a rate itself: it runs the script and quotes <span class="mono">out/rates.json</span>. Missing file or column → it stops and names it. Anything that holds money or pauses an originator goes out as an approval request.</p>
+   <p class="sub">Thresholds sit in <span class="mono">reference/thresholds.json</span> (Nacha defaults 0.5 / 3.0 / 15.0%), so a team can run tighter internal limits, which one eval case covers.</p></div>
+  <pre>---
+name: ach-return-triage
+description: Triage ACH returns for originators.
+  Computes Nacha unauthorized, administrative and
+  overall return rates per originator ...
+version: 0.1.0
+---
+ach-return-triage/
+  SKILL.md
+  scripts/return_rates.py
+  reference/thresholds.json
+  reference/return_codes.md
+  evals/evals.json        16 cases + triggers
+  evals/files/&lt;case&gt;/     fixtures (CSV)
+  evals/expected/&lt;case&gt;/  rates.json
+  evals/checks/same_json.py, run_all.py</pre>
+ </div>
+</section>
+<div class="cta"><div><h3>I'd do this for your customers' runbooks, every week.</h3><p>5 years building backends and agents in Python and TypeScript. Remote, can join immediately.</p></div>
+ <div><a href="mailto:chindhru@gmail.com?subject=Runtime%20FDE">Email Dhruv</a><a class="o" href="https://github.com/dhruvpaleja/runtime-skills">Repo</a><a class="o" href="https://dhruvpaleja.vercel.app">Portfolio</a></div></div>
+<footer>Unsolicited work by Dhruv Paleja, not affiliated with Runtime. The chat is a mock-up built from the skill's real output on fixture data. Return-rate thresholds default to Nacha levels; check the current Nacha Operating Rules before relying on them.</footer>
+</body></html>
