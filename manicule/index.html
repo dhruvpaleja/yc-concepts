@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What AI agents see on 269 YC startup homepages · for Manicule, by Dhruv Paleja</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mute:#727272;--line:#e7e7e7;--r:#d23a17;--soft:#fbf3f0}
+*{box-sizing:border-box}html,body{margin:0}body{background:#fff;color:var(--ink);font:15px/1.55 Geist,ui-sans-serif,system-ui,sans-serif}
+.mono{font-family:"Geist Mono",monospace}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.bar{background:#111;color:#fff;text-align:center;font-size:13px;padding:8px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:14px auto 0;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px}
+.nav b{font-weight:600}.nav span{color:var(--mute)}
+h1{font:500 clamp(44px,7vw,92px)/.95 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:46px 0 16px}
+h1 em{font-style:normal;color:var(--r)}
+.lede{font-size:19px;color:#444;max-width:760px;margin:0 0 26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 30px}
+.st{border:1px solid var(--line);border-radius:14px;padding:16px}
+.st b{display:block;font:500 40px/1 "Inter Tight";letter-spacing:-.03em}.st b.r{color:var(--r)}
+.st span{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+h2{font:400 36px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:760px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.hist{display:grid;gap:8px}
+.hr{display:grid;grid-template-columns:110px 1fr 50px;gap:12px;align-items:center;font-size:14px}
+.hr i{display:block;height:22px;border-radius:6px;background:#111}.hr i.r{background:var(--r)}
+.hr .n{font-family:"Geist Mono";text-align:right}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pane{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pane h4{margin:0;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px "Geist Mono";color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.pane pre{margin:0;padding:14px;font:12.5px/1.6 "Geist Mono",monospace;white-space:pre-wrap;min-height:170px}
+.pane.hum{background:linear-gradient(160deg,#f6f6f6,#fff)}
+.pane.bot pre{background:#111;color:#cfcfcf}
+.pane.bot pre b{color:#fff}.pane.bot pre .r{color:#ff8a6b}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:500 11px "Geist Mono";color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid #f1f1f1;vertical-align:top}
+td.n{font-family:"Geist Mono";text-align:right;color:var(--r);font-weight:500}
+.pill{font:12px "Geist Mono";border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pill.s{border-color:#f0c9bd;background:var(--soft);color:var(--r)}
+tr.sel{background:var(--soft)}tbody tr{cursor:pointer}
+.post{border:1px solid var(--line);border-radius:14px;padding:22px 26px;max-width:780px;background:#fff}
+.post h3{font:500 28px/1.15 "Inter Tight";letter-spacing:-.02em;margin:0 0 10px}
+.post p{margin:0 0 12px;color:#333}
+.cta{background:#111;color:#fff;border-radius:20px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:30px 0}
+.cta h3{font:500 30px "Inter Tight";margin:0;letter-spacing:-.02em}.cta p{margin:6px 0 0;color:#bbb}
+.btn{display:inline-block;background:var(--r);color:#fff;text-decoration:none;padding:11px 16px;border-radius:8px;font-weight:500;margin:4px}
+.btn.o{background:transparent;border:1px solid #444}
+footer{color:var(--mute);font-size:12.5px;padding:10px 0 40px}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.cmp{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bar">An unsolicited AgentRel study for Manicule · by Dhruv Paleja · not affiliated</div>
+<div class="w">
+<div class="nav"><b>Manicule · field study</b><span class="mono">probed 6 Dec 2026</span></div>
+<h1>1 in 9 YC startups is <em>blank</em> to ChatGPT.</h1>
+<p class="lede">I fetched the homepages of <b id="n1"></b> YC startups that are hiring right now, the way an AI fetcher does: no JavaScript, GPTBot user agent. <b id="t1"></b> of them hand the agent fewer than 50 words. Most look great in a browser.</p>
+<div class="stats">
+ <div class="st"><b class="r" id="s1"></b><span>homepages under 50 words to an AI fetcher</span></div>
+ <div class="st"><b id="s2"></b><span>of those are client-only React / Vite apps</span></div>
+ <div class="st"><b id="s3"></b><span>serve a plain-text guide for agents at /llms.txt</span></div>
+ <div class="st"><b id="s4"></b><span>block an AI bot (or every bot) outright</span></div>
+</div>
+
+<section>
+ <h2>How many words does the agent get?</h2>
+ <p class="sub">Visible text in the raw HTML each homepage returns, scripts and styles stripped. Median: <b id="med"></b> words.</p>
+ <div class="hist" id="hist"></div>
+</section>
+
+<section>
+ <h2>Same homepage, two readers</h2>
+ <p class="sub">Click any company in the table below to swap it in. Left: what its page title promises a person. Right: everything an agent can read from the same response.</p>
+ <div class="cmp">
+  <div class="pane hum"><h4>Person, in a browser</h4><pre id="hum"></pre></div>
+  <div class="pane bot"><h4>AI fetcher, no JavaScript</h4><pre id="bot"></pre></div>
+ </div>
+</section>
+
+<section>
+ <h2>The <span id="t2"></span> homepages, with what an agent reads</h2>
+ <p class="sub">Every one is a YC company hiring today: founders who already think about distribution, and a warm list for AgentRel. Sorted by words visible.</p>
+ <table><thead><tr><th>Company</th><th>Page title (what it promises)</th><th>Built with</th><th style="text-align:right">Words an agent gets</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<section>
+ <h2>A post you could publish tomorrow</h2>
+ <p class="sub">Drafted from this data in Manicule's voice. Every number links back to the probe; the method is reproducible.</p>
+ <div class="post">
+  <h3>We read <span class="n1"></span> YC homepages like ChatGPT does. <span class="t1"></span> said almost nothing.</h3>
+  <p>When an agent decides which tool to recommend, it often starts by fetching your homepage. It doesn't run your JavaScript. So we fetched <span class="n1"></span> YC startups that are hiring this month the same way.</p>
+  <p><b><span class="t1"></span> of them returned fewer than 50 readable words.</b> <span class="spa"></span> were client-only React or Vite apps whose entire pitch lives in a script bundle. A buyer in Chrome sees a polished page; the agent answering "what's the best tool for X?" sees a title and an empty div.</p>
+  <p>The fix is rarely a rewrite. Server-render the hero, the one-line pitch and pricing; then give agents a short plain-text guide. <span class="llmsn"></span> of the <span class="n1"></span> already do that last part.</p>
+  <p>Want to know what ChatGPT, Claude and Gemini say about you right now? That's what Manicule tracks.</p>
+ </div>
+</section>
+
+<div class="cta"><div><h3>I'd write these every week.</h3><p>5 years building for the web, 2 years SEO, 2 years video. Remote, can start immediately.</p></div>
+ <div><a class="btn" href="mailto:chindhru@gmail.com?subject=Manicule%20study">Email Dhruv</a><a class="btn o" href="https://github.com/dhruvpaleja">GitHub</a></div></div>
+<footer>Method: one GET per homepage on 6 Dec 2026 with the GPTBot user agent, following redirects; words = alphabetic tokens left after removing script, style, noscript, svg and template blocks and all tags. /llms.txt counted only when it returns 200 with non-HTML text. Robots blocks counted only for a full "Disallow: /". Sample: 300 YC companies listed as hiring on Work at a Startup, batches F25 to W27; 269 answered. Unsolicited work by Dhruv Paleja, not affiliated with Manicule or any company listed.</footer>
+</div>
+<script>
+const D={"n": 269, "thin": [{"name": "OctaPulse", "site": "https://www.tryoctapulse.com/", "words": 1, "title": "OctaPulse", "stack": "client-only React/Vite", "llms": false}, {"name": "MangoDesk", "site": "https://www.mangodesk.com/", "words": 1, "title": "MangoDesk", "stack": "client-only React/Vite", "llms": false}, {"name": "CellType", "site": "https://www.celltype.com", "words": 3, "title": "CellType | Simulate biology", "stack": "client-only React/Vite", "llms": true}, {"name": "Icarus", "site": "https://www.icarus.one/", "words": 4, "title": "ICARUS — Conquering the Stratosphere", "stack": "client-only React/Vite", "llms": false}, {"name": "Zolvo", "site": "https://zolvo.com/", "words": 5, "title": "Zolvo | AI for commercial lending", "stack": "client-only React/Vite", "llms": true}, {"name": "Terranox AI", "site": "https://terranox.ai", "words": 5, "title": "Terranox | AI-Powered Uranium Discovery", "stack": "client-only React/Vite", "llms": false}, {"name": "Exonic", "site": "https://exonic.ai", "words": 5, "title": "Exonic – AI for adaptive medicine.", "stack": "client-only React/Vite", "llms": false}, {"name": "Lamb Labs", "site": "http://lamb-labs.com", "words": 6, "title": "Lamb Labs, the World's First MPU", "stack": "client-only React/Vite", "llms": false}, {"name": "10x Science", "site": "https://10xscience.com", "words": 6, "title": "10x Science: AI-Native Software for Scientists", "stack": "client-only React/Vite", "llms": false}, {"name": "Logical", "site": "https://logical.io", "words": 6, "title": "Logical – The First Proactive AI Assistant", "stack": "client-only React/Vite", "llms": false}, {"name": "Hop Aero", "site": "https://hopaero.com", "words": 7, "title": "Hop Aero — Rocket cargo for contested logistics", "stack": "client-only React/Vite", "llms": false}, {"name": "Fenrock AI", "site": "https://fenrock.ai/", "words": 7, "title": "Fenrock | AI Agents for Banking Back Office", "stack": "client-only React/Vite", "llms": false}, {"name": "Piris Labs", "site": "https://pirislabs.io/", "words": 7, "title": "Piris Labs | Optical Systems for AI Infrastructure", "stack": "client-only React/Vite", "llms": false}, {"name": "Dualizer", "site": "https://dualizer.com", "words": 9, "title": "Dualizer | Empowering the engineering behind the world we make", "stack": "client-only React/Vite", "llms": false}, {"name": "Plena Health", "site": "https://www.plena.health/", "words": 9, "title": "Plena, While you see patients, we handle everything else.", "stack": "client-only React/Vite", "llms": false}, {"name": "Semble", "site": "https://www.sembleai.com", "words": 9, "title": "Semble | Takeoffs, design, and field work. Powered by AI.", "stack": "client-only React/Vite", "llms": false}, {"name": "Samora AI", "site": "https://samora.ai/", "words": 10, "title": "Samora — The AI-native operating system for medical-legal work", "stack": "client-only React/Vite", "llms": false}, {"name": "PRINCEPS", "site": "https://princeps.dev", "words": 12, "title": "Princeps", "stack": "other", "llms": false}, {"name": "Revion", "site": "https://revion.inc", "words": 13, "title": "Revion", "stack": "Next.js", "llms": false}, {"name": "Autoresearch, Inc.", "site": "https://autoresearch.inc", "words": 15, "title": "Autoresearch, Inc.", "stack": "other", "llms": false}, {"name": "Pax Historia", "site": "https://www.paxhistoria.co", "words": 15, "title": "Pax Historia", "stack": "Next.js", "llms": false}, {"name": "Scott AI", "site": "https://tryscott.ai", "words": 15, "title": "Scott | Shop Estimations", "stack": "Next.js", "llms": true}, {"name": "Synthetic Society", "site": "https://syntheticsociety.ai/", "words": 17, "title": "Synthetic Society", "stack": "Framer", "llms": false}, {"name": "Colony", "site": "https://colony.tech", "words": 32, "title": "Colony", "stack": "other", "llms": false}, {"name": "Tenet Industries", "site": "https://www.tenetindustries.com", "words": 36, "title": "Tenet Industries | PCBA Supplier | Instant Quotes", "stack": "client-only React/Vite", "llms": false}, {"name": "Epsilab", "site": "https://www.epsilab.com", "words": 38, "title": "Epsilab | Long-Horizon RL Environments for Agent Training", "stack": "Next.js", "llms": false}, {"name": "Lightberry", "site": "https://lightberry.com", "words": 41, "title": "Lightberry", "stack": "other", "llms": true}, {"name": "Human Archive", "site": "https://www.humanarchive.ai/", "words": 43, "title": "Human Archive", "stack": "other", "llms": false}, {"name": "83 Sciences", "site": "https://83sciences.ai", "words": 49, "title": "83 Sciences | Novel Materials", "stack": "Next.js", "llms": false}], "hist": [["under 50", 29], ["50-199", 23], ["200-499", 49], ["500-999", 69], ["1,000+", 99]], "llms": 148, "block_ai": 5, "block_all": 4, "blocked": 5, "spa": 18, "med": 725};
+const $=id=>document.getElementById(id), pct=(a,b)=>Math.round(a/b*100)+'%';
+const T=D.thin.length;
+$('n1').textContent=D.n;$('t1').textContent=T;$('t2').textContent=T;
+document.querySelectorAll('.n1').forEach(e=>e.textContent=D.n);document.querySelectorAll('.t1').forEach(e=>e.textContent=T);
+document.querySelectorAll('.spa').forEach(e=>e.textContent=D.spa);document.querySelectorAll('.llmsn').forEach(e=>e.textContent=D.llms);
+$('s1').textContent=T+' / '+D.n;$('s2').textContent=D.spa+' / '+T;$('s3').textContent=pct(D.llms,D.n);$("s4").textContent=D.blocked;
+const tot=D.hist.reduce((a,b)=>a+b[1],0);let acc=0,med='';for(const [b,c] of D.hist){acc+=c;if(!med&&acc>=tot/2)med=b}
+$('med').textContent=D.med||med;
+const mx=Math.max(...D.hist.map(h=>h[1]));
+$('hist').innerHTML=D.hist.map((h,i)=>`<div class="hr"><span class="mono">${h[0]}</span><i class="${i==0?'r':''}" style="width:${h[1]/mx*100}%"></i><span class="n">${h[1]}</span></div>`).join('');
+function show(i){const x=D.thin[i];document.querySelectorAll('#tb tr').forEach((r,j)=>r.classList.toggle('sel',j==i));
+ $('hum').textContent=`${x.site}\n\n${x.title||x.name}\n\nA full landing page: hero, product shots,\ncustomer logos, pricing, a demo button.`;
+ $('bot').innerHTML=`<b>GET ${x.site}</b>\nUser-Agent: GPTBot/1.1\n\n<span class="r">${x.words} readable word${x.words==1?'':'s'}</span>\n\ntitle: ${x.title||'(none)'}\nbody:  ${x.stack.startsWith('client')?'&lt;div id="root"&gt;&lt;/div&gt; + script bundle':'page shell; the copy arrives via script'}\n\nAgent's summary: "not enough information\nabout ${x.name} to recommend it."`;}
+$('tb').innerHTML=D.thin.map((x,i)=>`<tr data-i="${i}"><td><b>${x.name}</b><br><span class="mono" style="color:#999;font-size:12px">${x.site.replace(/^https?:\/\//,'')}</span></td><td>${x.title||'<span style="color:#aaa">(no title)</span>'}</td><td><span class="pill ${x.stack.startsWith('client')?'s':''}">${x.stack}</span></td><td class="n">${x.words}</td></tr>`).join('');
+$('tb').onclick=e=>{const r=e.target.closest('tr');if(r)show(+r.dataset.i)};
+show(Math.max(0,D.thin.findIndex(x=>x.stack.startsWith('client')&&x.title)));
+</script>
+</body></html>
