@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does each task cost? · an Autostep concept by Dhruv Paleja</title>
+<meta name="robots" content="noindex">
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/style.min.css" rel="stylesheet">
+<style>
+:root{--t:#3a8fb3;--t2:#7cc4dc;--line:#1f2a30;--mute:#8a979d;--card:#0a0f12}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#000;color:#fff;font:15px/1.5 "Geist Sans",GeistSans,Inter,sans-serif}
+.mono{font-family:"Geist Mono",GeistMono,monospace}
+.glow{position:fixed;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(closest-side,#2b6f8f88,#0000);filter:blur(40px);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:var(--mute);font-size:13px}
+.nav b{color:#fff;font-size:17px;letter-spacing:-.01em}
+.tag{display:inline-block;border:1px solid #2a3a42;background:#0c151a;border-radius:8px;padding:5px 10px;font:12px "Geist Mono",monospace;color:#cfe6ee}
+h1{font-weight:700;font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+h1 span{background:linear-gradient(90deg,#fff,var(--t2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font:16px/1.6 "Geist Mono",monospace;color:#d8e3e7;max-width:760px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:420px 1fr;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 4px;font-weight:600;font-size:16px}.card .s{color:var(--mute);font-size:13px;margin:0 0 12px}
+label{display:block;font:12px "Geist Mono",monospace;color:var(--mute);margin:10px 0 4px}
+input[type=number]{width:100%;background:#000;border:1px solid #26343b;border-radius:8px;color:#fff;padding:8px 10px;font:14px "Geist Mono",monospace}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #121a1f;font-size:14px}
+.task input{padding:5px 8px;text-align:right}
+.task small{display:block;color:var(--mute);font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:#05090b;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em}.kpi span{font:11px "Geist Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font:500 11px "Geist Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid #11191d;vertical-align:top}
+td.r,th.r{text-align:right}
+.bar{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--t),var(--t2));margin-top:5px}
+.fix{font:11.5px "Geist Mono",monospace;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.f-agent{background:#0f2f3d;color:#9fdcf0}.f-proc{background:#2a2410;color:#f0d68a}.f-soft{background:#1d1630;color:#c7b4f5}.f-none{background:#1a1a1a;color:#bbb}
+.why{color:var(--mute);font-size:12px}
+.note{font:12px/1.6 "Geist Mono",monospace;color:var(--mute);margin-top:12px}
+.btn{display:inline-block;background:#fff;color:#000;text-decoration:none;font-weight:600;padding:11px 16px;border-radius:10px;font-size:14px}
+.btn.o{background:transparent;color:#fff;border:1px solid #2a3a42}
+.gate{margin-top:14px;border:1px dashed #2f5566;border-radius:12px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:#06131a}
+.gate p{margin:0;font-size:14px}
+section{padding:36px 0}
+h2{font-weight:500;font-size:34px;letter-spacing:-.02em;margin:0 0 8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.three .card p{font:13px/1.6 "Geist Mono",monospace;color:#cbd6da;margin:6px 0 0}
+footer{color:var(--mute);font-size:12px;padding:20px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:960px){.grid,.three{grid-template-columns:1fr}}
+</style></head><body><div class="glow"></div>
+<div class="wrap">
+<div class="nav"><b>Autostep</b><span>concept by Dhruv Paleja · not affiliated</span></div>
+<span class="tag">Operational Intelligence · try it before the demo</span>
+<h1>What does each task<br><span>cost your team?</span></h1>
+<p class="lede">Today a visitor can't see a single number before booking a call: Pricing opens Calendly and every "Learn about" link scrolls back up the same page. This lets them price their own week in 30 seconds, ranked by dollar impact and ease of fix, then hands them to the demo.</p>
+
+<div class="grid">
+ <div class="card">
+  <h3>Your team</h3><p class="s">Rough is fine. Change anything and the ranking updates.</p>
+  <div class="row2"><div><label>People</label><input id="people" type="number" value="40" min="1"></div><div><label>Loaded cost / person / yr ($)</label><input id="cost" type="number" value="120000" step="5000"></div></div>
+  <label style="margin-top:14px">Hours per person per week on…</label>
+  <div id="tasks"></div>
+ </div>
+ <div>
+  <div class="kpis"><div class="kpi"><span>Repetitive work / yr</span><b id="k1">–</b></div><div class="kpi"><span>Recoverable / yr</span><b id="k2">–</b></div><div class="kpi"><span>Hours back / week</span><b id="k3">–</b></div></div>
+  <div class="card" style="padding:8px 12px">
+   <table><thead><tr><th>#</th><th>Task</th><th class="r">Cost / yr</th><th>Ease</th><th>Best fix</th><th class="r">Recoverable</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+  <div class="gate"><p><b>These are your guesses.</b> Autostep's desktop install replaces them with observed reality, per role and per process.</p><a class="btn" href="https://calendly.com/aidan_/autostep">See your real numbers →</a></div>
+  <p class="note">Method: cost = people × hours ÷ 2,080 × loaded cost × weeks. Ease and recoverable share per task come from a fixed rubric (below), not from your data. Ranking = recoverable dollars × ease.</p>
+ </div>
+</div>
+
+<section>
+ <h2>Sometimes the best agent is no agent</h2>
+ <p class="lede" style="margin-bottom:18px">Each task maps to the fix Autostep would actually reach for, so the page sells your judgement, not just automation.</p>
+ <div class="three">
+  <div class="card"><span class="fix f-agent">agent</span><p>Reports, support email, research and data entry: high volume, a clear template, an owner who can review the output.</p></div>
+  <div class="card"><span class="fix f-proc">process change</span><p>Meetings and admin: the cheapest fix is often cutting a recurring meeting or a sign-off step nobody reads.</p></div>
+  <div class="card"><span class="fix f-soft">right software</span><p>Forms and spreadsheets: a tool you already pay for usually does it; the job is to find and switch it on.</p></div>
+ </div>
+</section>
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Autostep. Task names come from autostep.ai; all numbers are calculated from the inputs on this page. Rubric values are illustrative defaults for a demo, not Autostep data.</footer>
+</div>
+<script>
+const T=[
+ ["Creating reports",3,.6,.9,"agent","templated, recurring, reviewable"],
+ ["Email",5,.25,.6,"agent","drafts and triage; humans still send"],
+ ["Research",3,.45,.7,"agent","sources can be cited and checked"],
+ ["Meetings",6,.3,.8,"proc","cut or shorten recurring meetings"],
+ ["Data entry",2,.75,.9,"agent","structured in, structured out"],
+ ["Support emails",1,.55,.75,"agent","known answers, clear escalation"],
+ ["Document writing",2,.35,.6,"agent","first drafts from templates"],
+ ["Drafting PowerPoints",1.5,.4,.6,"agent","decks from existing reports"],
+ ["Admin work",2,.35,.85,"proc","drop approvals nobody reads"],
+ ["Forms",1,.6,.85,"soft","a tool you already pay for does it"],
+ ["Spreadsheets",2.5,.4,.7,"soft","move to a shared system of record"],
+ ["Cold calls",0,.2,.4,"none","keep human; prep can be automated"]];
+const L={agent:["agent","f-agent"],proc:["process change","f-proc"],soft:["right software","f-soft"],none:["no agent","f-none"]};
+const box=document.getElementById('tasks');
+T.forEach((t,i)=>{box.insertAdjacentHTML('beforeend',`<div class="task"><div>${t[0]}<small>${t[5]}</small></div><input type="number" min="0" step="0.5" value="${t[1]}" data-i="${i}"></div>`)});
+const $=id=>document.getElementById(id),fmt=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+Math.round(n/1e3)+'K';
+function run(){
+ const p=+$('people').value||0,c=+$('cost').value||0,hr=c/2080;
+ let tot=0,rec=0,hb=0;
+ const rows=T.map((t,i)=>{const h=+document.querySelector(`[data-i="${i}"]`).value||0;const cost=p*h*hr*52;const r=cost*t[2];tot+=cost;rec+=r;hb+=p*h*t[2];return{t,cost,r,score:r*t[3]}}).filter(x=>x.cost>0).sort((a,b)=>b.score-a.score);
+ const max=Math.max(...rows.map(x=>x.r),1);
+ $('tb').innerHTML=rows.map((x,i)=>`<tr><td class="mono">${i+1}</td><td>${x.t[0]}<div class="why">${x.t[5]}</div></td><td class="r mono">${fmt(x.cost)}</td><td class="mono">${'●'.repeat(Math.round(x.t[3]*5))}<span style="color:#333">${'●'.repeat(5-Math.round(x.t[3]*5))}</span></td><td><span class="fix ${L[x.t[4]][1]}">${L[x.t[4]][0]}</span></td><td class="r mono">${fmt(x.r)}<div class="bar" style="width:${x.r/max*100}%;margin-left:auto"></div></td></tr>`).join('');
+ $('k1').textContent=fmt(tot);$('k2').textContent=fmt(rec);$('k3').textContent=Math.round(hb).toLocaleString();
+}
+document.addEventListener('input',run);run();
+</script>
+</body></html>
